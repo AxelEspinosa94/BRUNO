@@ -68,7 +68,7 @@ jobs:
             echo "### CI tier: \`$TIER\`"
             echo "- event: \`$EVENT\`"
             echo "- target: \`$TARGET\`"
-            [ -n "$HEAD" ] && echo "- source: \`$HEAD\`"
+            if [ -n "$HEAD" ]; then echo "- source: \`$HEAD\`"; fi
           } >> "$GITHUB_STEP_SUMMARY"
 
   # ───────────────────────────────────────────────
