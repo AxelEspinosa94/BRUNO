@@ -46,14 +46,13 @@ This makes the engine highly testable, maintainable, and easy to extend.
 - **Interpolation**: Newton, Lagrange, Cubic Splines, Hermite  
 - **Numerical Integration**: Simpson, Trapezoidal  
 - **Non‑linear Systems**: Fixed Point, Bisection, Secant, Newton–Raphson, False Position  
-- **Differential Equations**:
-  - Euler  
-  - Heun  
-  - RK2, RK4  
-  - RKF45  
-  - Systems of ODEs  
-  - Shooting & Finite Differences (BVP)  
+- **Differential Equations — IVP** (`ode_ivp`):
+  - Euler, Heun, RK2, RK4  
+  - RK4 for systems of ODEs  
   - Adams–Bashforth & Adams–Moulton  
+- **Differential Equations — BVP** (`ode_bvp`):
+  - Shooting (linear superposition, Newton, secant)  
+  - Finite Differences (linear and nonlinear)  
 - **Matrix Methods**: LU, Cholesky, Gauss, Inverse, Determinant  
 - **Numerical Derivatives**: forward, backward, central, higher‑order  
 

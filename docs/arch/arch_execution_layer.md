@@ -158,8 +158,8 @@ Normalization is handled by `NumericalMethod`.
 |-------------------|-----------------------------|-------------------------------------------------------------|
 | Interpolation     | `InterpolationExecutor`     | `strategies/executors/interpolation_executors.py`          |
 | Integration       | `IntegrationExecutor`       | `strategies/executors/integration/integration_executors.py` |
-| ODE (legacy)      | `ODEExecutor`               | `strategies/executors/ode_executors.py`                    |
 | ODE IVP           | `IVPExecutor`               | `strategies/executors/ode_ivp/ode_ivp_executors.py`        |
+| ODE BVP           | `BVPExecutor`               | `strategies/executors/ode_bvp/ode_bvp_executors.py`        |
 | Linear Algebra    | `LinearAlgebraExecutor`     | `strategies/executors/linear_algebra_executors.py`         |
 | Non‑Linear        | `NonLinearExecutor`         | `strategies/executors/non_linear_executors.py`             |
 | Numerical Deriv.  | `NumericalDerivativeExecutor` | `strategies/executors/numerical_derivative_executors.py` |

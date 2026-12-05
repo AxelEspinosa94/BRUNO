@@ -134,8 +134,8 @@ class InterpolationValidator:
 |-------------------|--------------------------------|----------------------------------------------------------------|
 | Interpolation     | `InterpolationValidator`       | `strategies/validators/interpolation_validators.py`            |
 | Integration       | `IntegrationValidator`         | `strategies/validators/integration/integration_validators.py`  |
-| ODE (legacy)      | `ODEValidator`                 | `strategies/validators/ode_validators.py`                      |
 | ODE IVP           | `IVPValidator`                 | `strategies/validators/ode_ivp/ode_ivp_validators.py`          |
+| ODE BVP           | `BVPValidator`                 | `strategies/validators/ode_bvp/ode_bvp_validators.py`          |
 | Linear Algebra    | `LinearAlgebraValidator`       | `strategies/validators/linear_algebra_validators.py`           |
 | Non‑Linear        | `NonLinearValidator`           | `strategies/validators/non_linear_validators.py`               |
 | Numerical Deriv.  | `NumericalDerivativeValidator` | `strategies/validators/numerical_derivative_validators.py`     |

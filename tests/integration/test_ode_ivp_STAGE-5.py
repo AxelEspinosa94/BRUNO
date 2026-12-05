@@ -222,35 +222,6 @@ def test_bounds_plano_o_anidado():
 
 
 # ────────────────────────────────────────────────────────────────
-# Paridad con el módulo legacy (eliminar junto con core/ode/)
-# ────────────────────────────────────────────────────────────────
-# Solo Euler, Heun y RK4: el legacy implementa mal RK2 (orden 1), AB3 (arranque
-# de orden 1) y AM2 (es Heun). h = 0.125 evita el desfase del while del legacy.
-
-
-@pytest.mark.parametrize("method", ["euler", "heun", "rk4"])
-def test_paridad_con_legacy(method):
-    legacy = NumericalMethod(
-        "ode",
-        {
-            "mode": "function",
-            "function": "y - x**2 + 1",
-            "x0": 0.0,
-            "y0": 0.5,
-            "x_end": 2.0,
-            "h": 0.125,
-            "calculation_mode": method,
-        },
-    )
-    legacy.validate_input()
-    old = legacy.execute()["result"]
-    new = make_outcome(method, h=0.125)["result"]
-    assert np.allclose(old["x"], new["x"]) and np.allclose(
-        old["y"], new["y"], atol=1e-12
-    )
-
-
-# ────────────────────────────────────────────────────────────────
 # Errores: cada capa responde con su tipo
 # ────────────────────────────────────────────────────────────────
 

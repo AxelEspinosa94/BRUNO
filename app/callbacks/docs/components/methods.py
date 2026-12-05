@@ -51,16 +51,20 @@ def load_methods(module: str):
             {"label": "Secant", "value": "secant"},
             {"label": "Fixed Point", "value": "fixed_point"},
         ],
-        "ode": [
+        "ode_ivp": [
+            {"label": "Teoría general (IVP)", "value": "ivp"},
             {"label": "Euler", "value": "euler"},
             {"label": "Heun", "value": "heun"},
             {"label": "RK2", "value": "rk2"},
             {"label": "RK4", "value": "rk4"},
             {"label": "RK4 Sistema", "value": "rk4-system"},
+            {"label": "Adams–Bashforth", "value": "adams-bashford"},
+            {"label": "Adams–Moulton", "value": "adams-moulton"},
+        ],
+        "ode_bvp": [
+            {"label": "Teoría general (BVP)", "value": "bvp"},
             {"label": "Shooting", "value": "shooting"},
             {"label": "Diferencias Finitas", "value": "finite-differences-bvp"},
-            {"label": "Adams–Bashforth", "value": "adams-bashforth"},
-            {"label": "Adams–Moulton 2", "value": "adams-moulton-2"},
         ],
     }
 

@@ -1,224 +1,204 @@
 name: BRUNO CI
 
+# ─────────────────────────────────────────────────────────────────────────────
+# Which tests run where
+#
+#   push to feature/**, fix/**, bug/**   → lint + format + DEV tests
+#   PR  → dev                            → lint + format + DEV tests
+#   PR  → qa   (only from dev)           → lint + format + QA tests  (3 OS)
+#   PR  → main (only from qa)            → lint + format + MAIN tests (3 OS)
+#   push to dev / qa / main (post-merge) → same tier as the branch
+#
+# The tier is taken from the PR *target* branch (github.base_ref) or, for pushes,
+# from the pushed branch. Tagging after a merge into main lives in release-tag.yml.
+# Branch protection should require only the "ci-result" check.
+# ─────────────────────────────────────────────────────────────────────────────
+
 on:
   push:
     branches:
       - dev
       - qa
       - main
-      - feature/dev/**
-      - feature/qa/**
-      - feature/main/**
-      - fix/dev/**
-      - fix/qa/**
-      - fix/main/**
+      - "feature/**"
+      - "fix/**"
+      - "bug/**"
   pull_request:
     branches:
       - dev
       - qa
       - main
-      - feature/dev/**
-      - feature/qa/**
-      - feature/main/**
-      - fix/dev/**
-      - fix/qa/**
-      - fix/main/**
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: "utf-8"
 
 jobs:
 
   # ───────────────────────────────────────────────
-  # LINT — flake8 (independiente)
+  # RESOLVE — decide the test tier for this run
+  # ───────────────────────────────────────────────
+  resolve:
+    runs-on: ubuntu-latest
+    outputs:
+      tier: ${{ steps.tier.outputs.tier }}
+    steps:
+      - id: tier
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.base_ref }}
+          HEAD: ${{ github.head_ref }}
+          REF: ${{ github.ref_name }}
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then TARGET="$BASE"; else TARGET="$REF"; fi
+          case "$TARGET" in
+            qa)   TIER=qa ;;
+            main) TIER=main ;;
+            *)    TIER=dev ;;   # dev and every feature/fix/bug branch
+          esac
+          echo "tier=$TIER" >> "$GITHUB_OUTPUT"
+          {
+            echo "### CI tier: \`$TIER\`"
+            echo "- event: \`$EVENT\`"
+            echo "- target: \`$TARGET\`"
+            [ -n "$HEAD" ] && echo "- source: \`$HEAD\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # ───────────────────────────────────────────────
+  # LINT — flake8
   # ───────────────────────────────────────────────
   lint:
     runs-on: ubuntu-latest
-
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
+          cache: pip
       - name: Install dependencies
-        run: |
-          pip install -r requirements.txt
-
+        run: pip install -r requirements.txt
       - name: Run flake8
-        run: |
-          python -m flake8 .
-
+        run: python -m flake8 .
 
   # ───────────────────────────────────────────────
-  # COMMON — Formatting check (Black + isort)
+  # FORMAT — Black + isort
   # ───────────────────────────────────────────────
   check-format:
     needs: lint
     runs-on: ubuntu-latest
-
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
+          cache: pip
       - name: Install dependencies
-        run: |
-          pip install -r requirements.txt
-
+        run: pip install -r requirements.txt
       - name: Run Black + isort checks
         run: |
           python -m black --check core strategies app tests
           python -m isort --check-only core strategies app tests
 
-
   # ───────────────────────────────────────────────
-  # DEV — Fast tests (Linux only)
+  # DEV — fast tests (Linux only)
   # ───────────────────────────────────────────────
   dev-tests:
-    needs: check-format
-    if: startsWith(github.ref, 'refs/heads/dev') ||
-        startsWith(github.ref, 'refs/heads/feature/dev') ||
-        startsWith(github.ref, 'refs/heads/fix/dev')
+    needs: [resolve, check-format]
+    if: needs.resolve.outputs.tier == 'dev'
     runs-on: ubuntu-latest
-
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
+          cache: pip
       - name: Install dependencies
-        run: |
-          pip install -r requirements.txt
-
+        run: pip install -r requirements.txt
       - name: Run unit tests
         run: pytest tests/unit -q
-
       - name: Run integration tests
         run: pytest tests/integration -q
-
       - name: Run stress tests
         run: pytest tests/stress -q
-
       - name: Run performance tests
         run: pytest tests/performance -q
-      
       - name: Run regression tests
         run: pytest tests/regression -q
 
   # ───────────────────────────────────────────────
-  # QA — Full tests (multiplatform + stress)
+  # QA — full tests (multiplatform + verbose stress)
   # ───────────────────────────────────────────────
   qa-tests:
-    needs: check-format
-    if: startsWith(github.ref, 'refs/heads/qa') ||
-        startsWith(github.ref, 'refs/heads/feature/qa') ||
-        startsWith(github.ref, 'refs/heads/fix/qa')
+    needs: [resolve, check-format]
+    if: needs.resolve.outputs.tier == 'qa'
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
         python: ["3.12"]
     runs-on: ${{ matrix.os }}
-
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-
+          cache: pip
       - name: Install dependencies
-        run: |
-          pip install -r requirements.txt
-
+        run: pip install -r requirements.txt
       - name: Run unit tests
         run: pytest tests/unit -q
-
       - name: Run integration tests
         run: pytest tests/integration -q
-
       - name: Run stress tests
         run: pytest tests/stress -vv -s --tb=long --full-trace
-
       - name: Run performance tests
         run: pytest tests/performance -vv -s --tb=long --full-trace
-
       - name: Run regression tests
         run: pytest tests/regression -vv -s --tb=long --full-trace
 
   # ───────────────────────────────────────────────
-  # MAIN — Final validation before release
+  # MAIN — final validation before release
   # ───────────────────────────────────────────────
   main-tests:
-    needs: check-format
-    if: startsWith(github.ref, 'refs/heads/main') ||
-        startsWith(github.ref, 'refs/heads/feature/main') ||
-        startsWith(github.ref, 'refs/heads/fix/main')
+    needs: [resolve, check-format]
+    if: needs.resolve.outputs.tier == 'main'
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
         python: ["3.12"]
     runs-on: ${{ matrix.os }}
-
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-
+          cache: pip
       - name: Install dependencies
-        run: |
-          pip install -r requirements.txt
-
+        run: pip install -r requirements.txt
       - name: Run full test suite
-        env:
-          PYTHONUTF8: "1"
-          PYTHONIOENCODING: "utf-8"
         run: pytest -vv -s --tb=long --full-trace
 
-
   # ───────────────────────────────────────────────
-  # AUTO-TAGGING — PATCH or MINOR based on PR label
+  # CI RESULT — single required check for branch protection
   # ───────────────────────────────────────────────
-  auto-tag:
-    needs: main-tests
-    if: github.event_name == 'pull_request' &&
-        github.event.pull_request.merged == true &&
-        startsWith(github.ref, 'refs/heads/main')
+  ci-result:
+    if: always()
+    needs: [resolve, lint, check-format, dev-tests, qa-tests, main-tests]
     runs-on: ubuntu-latest
-
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Determine tag type
-        id: tagtype
+      - env:
+          RESULTS: ${{ toJSON(needs) }}
         run: |
-          if echo "${{ github.event.pull_request.labels }}" | grep -q "release:minor"; then
-            echo "type=minor" >> $GITHUB_OUTPUT
-          else
-            echo "type=patch" >> $GITHUB_OUTPUT
+          echo "$RESULTS" | jq -r 'to_entries[] | "\(.key): \(.value.result)"'
+          if echo "$RESULTS" | jq -e '[.[].result] | any(. == "failure" or . == "cancelled")' > /dev/null; then
+            echo "::error::At least one CI job failed or was cancelled."
+            exit 1
           fi
-
-      - name: Compute next version
-        id: version
-        run: |
-          CURRENT=$(git describe --tags --abbrev=0)
-          BASE=${CURRENT#v}
-          IFS='.' read -r MAJOR MINOR PATCH <<< "$BASE"
-
-          if [ "${{ steps.tagtype.outputs.type }}" = "minor" ]; then
-            MINOR=$((MINOR+1))
-            PATCH=0
-          else
-            PATCH=$((PATCH+1))
-          fi
-
-          echo "next=v${MAJOR}.${MINOR}.${PATCH}" >> $GITHUB_OUTPUT
-
-      - name: Create and push tag
-        run: |
-          git tag -a "${{ steps.version.outputs.next }}" -m "Release ${{ steps.version.outputs.next }}"
-          git push origin "${{ steps.version.outputs.next }}"

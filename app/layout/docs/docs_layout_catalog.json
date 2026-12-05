@@ -6,7 +6,8 @@
         "integration",
         "linear_algebra",
         "nonlinear",
-        "ode"
+        "ode_ivp",
+        "ode_bvp"
     ],
     "component_map": {
         "module_selector": "app.layout.docs.components.docs_module_selector.docs_module_selector",
@@ -30,7 +31,8 @@
         {"label": "Integración", "value": "integration"},
         {"label": "Álgebra Lineal", "value": "linear_algebra"},
         {"label": "Ecuaciones No Lineales", "value": "nonlinear"},
-        {"label": "Ecuaciones Diferenciales (ODE)", "value": "ode"}
+        {"label": "Ecuaciones Diferenciales (IVP)", "value": "ode_ivp"},
+        {"label": "Ecuaciones Diferenciales (BVP)", "value": "ode_bvp"}
     ],
     "method_selector_options": [],
     "header_contents": {
