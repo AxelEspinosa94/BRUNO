@@ -99,20 +99,20 @@ home_layout = html.Div(
                 html.Div(
                     className="module-card",
                     children=[
-                        html.H3("Differential Equations"),
+                        html.H3("Differential Equations (IVP)"),
                         html.P("Punto Fijo, Euler, Runge–Kutta."),
                         html.Button(
-                            "Ir al módulo", id="go-odes", className="secondary-btn"
+                            "Ir al módulo", id="go-ode-ivp", className="secondary-btn"
                         ),
                     ],
                 ),
                 html.Div(
                     className="module-card",
                     children=[
-                        html.H3("Differential Equations (IVP)"),
-                        html.P("Punto Fijo, Euler, Runge–Kutta."),
+                        html.H3("Differential Equations (BVP)"),
+                        html.P("Shooting, Diferencias Finitas."),
                         html.Button(
-                            "Ir al módulo", id="go-ode-ivp", className="secondary-btn"
+                            "Ir al módulo", id="go-ode-bvp", className="secondary-btn"
                         ),
                     ],
                 ),

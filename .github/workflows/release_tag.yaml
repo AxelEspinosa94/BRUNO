@@ -1,0 +1,71 @@
+name: Release Tag
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Creates the next version tag when a PR is merged into main.
+#
+#   label "release:minor" → v0.(x+1).0
+#   label "release:none"  → no tag (docs-only or CI-only changes)
+#   no label              → v0.x.(y+1)   (patch, as in VERSIONING.md)
+#
+# Tests are not repeated here: the PR into main already passed MAIN tests
+# (see tests.yml) and branch protection blocks the merge otherwise.
+# ─────────────────────────────────────────────────────────────────────────────
+
+on:
+  pull_request:
+    types: [closed]
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  tag:
+    if: >-
+      github.event.pull_request.merged == true &&
+      !contains(github.event.pull_request.labels.*.name, 'release:none')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0   # tags and history are needed by git describe
+
+      - name: Compute next version
+        id: version
+        env:
+          BUMP: ${{ contains(github.event.pull_request.labels.*.name, 'release:minor') && 'minor' || 'patch' }}
+        run: |
+          CURRENT=$(git describe --tags --abbrev=0 2>/dev/null || echo "v0.0.0")
+          IFS='.' read -r MAJOR MINOR PATCH <<< "${CURRENT#v}"
+          if [ "$BUMP" = "minor" ]; then
+            MINOR=$((MINOR + 1)); PATCH=0
+          else
+            PATCH=$((PATCH + 1))
+          fi
+          NEXT="v${MAJOR}.${MINOR}.${PATCH}"
+          if git rev-parse -q --verify "refs/tags/$NEXT" > /dev/null; then
+            echo "::error::Tag $NEXT already exists."
+            exit 1
+          fi
+          echo "current=$CURRENT" >> "$GITHUB_OUTPUT"
+          echo "next=$NEXT" >> "$GITHUB_OUTPUT"
+          echo "bump=$BUMP" >> "$GITHUB_OUTPUT"
+
+      - name: Create and push tag
+        env:
+          NEXT: ${{ steps.version.outputs.next }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$NEXT" -m "Release $NEXT" -m "PR #$PR_NUMBER: $PR_TITLE"
+          git push origin "$NEXT"
+          {
+            echo "### Tagged \`$NEXT\`"
+            echo "- previous: \`${{ steps.version.outputs.current }}\`"
+            echo "- bump: \`${{ steps.version.outputs.bump }}\`"
+            echo "- PR: #$PR_NUMBER"
+          } >> "$GITHUB_STEP_SUMMARY"

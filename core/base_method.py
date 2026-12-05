@@ -57,6 +57,8 @@ class NumericalMethod(ABC):
             ) from e
 
         self.validator: ValidatorProtocol = self.validator_class()
+        # Non-blocking messages collected by the validator (see validate_input)
+        self.warnings: list = []
         self.executor: ExecutorProtocol = self.executor_class()
         self.method_instance: Any = self.constructor_class(self.input, **self.kwargs)
 
@@ -85,6 +87,10 @@ class NumericalMethod(ABC):
                     f"Input validation failed for method '{self.method}'."
                 )
             logger.debug("Input validation passed for method '%s'.", self.method)
+            # Validators may expose non-blocking warnings (optional attribute)
+            self.warnings = list(getattr(self.validator, "warnings", None) or [])
+            for message in self.warnings:
+                logger.warning("[%s] %s", self.method, message)
             return True
         except ValidationError:
             raise
@@ -105,13 +111,22 @@ class NumericalMethod(ABC):
             logger.info("Executing method '%s'.", self.method)
             result = self.executor.run(self.method_instance)
             logger.debug("Execution completed for method '%s'.", self.method)
-            return {"status": "success", "result": result}
+            outcome = {"status": "success", "result": result}
+            # Executors may also report warnings found while computing
+            if isinstance(result, dict) and result.get("warnings"):
+                for message in result["warnings"]:
+                    logger.warning("[%s] %s", self.method, message)
+                    if message not in self.warnings:
+                        self.warnings.append(message)
         except Exception as e:
             logger.exception("Execution failed for method '%s'.", self.method)
             # Normalize and return the error instead of raising it
-            return ErrorNormalizer.normalize(
+            outcome = ErrorNormalizer.normalize(
                 exception=e, method_name=self.method, input_data=self.input
             )
+        if self.warnings:
+            outcome["warnings"] = list(self.warnings)
+        return outcome
 
     def format_output(self, result: Any) -> Dict[str, Any]:
         """

@@ -24,14 +24,14 @@
     "classInputValidator": "strategies.validators.numerical_derivative_validators.NumericalDerivativeValidator",
     "classExecutor": "strategies.executors.numerical_derivative_executors.NumericalDerivativeExecutor"
   },
-  "ode": {
-    "classConstructor": "core.ode.ODE.ODE",
-    "classInputValidator": "strategies.validators.ode_validators.ODEValidator",
-    "classExecutor": "strategies.executors.ode_executors.ODEExecutor"
-  },
   "ode_ivp": {
     "classConstructor": "core.ode_ivp.ode_ivp.IVP",
     "classInputValidator": "strategies.validators.ode_ivp.ode_ivp_validators.IVPValidator",
     "classExecutor": "strategies.executors.ode_ivp.ode_ivp_executors.IVPExecutor"
+  },
+  "ode_bvp": {
+    "classConstructor": "core.ode_bvp.ode_bvp.BVP",
+    "classInputValidator": "strategies.validators.ode_bvp.ode_bvp_validators.BVPValidator",
+    "classExecutor": "strategies.executors.ode_bvp.ode_bvp_executors.BVPExecutor"
   }
 }

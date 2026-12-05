@@ -17,7 +17,8 @@ Mathematical foundations of each numerical method.
 - theory_fixed_point.md  
 - theory_interpolation.md  
 - theory_integration.md  
-- theory_ode.md  
+- ode_ivp/ (theory_ivp.md + one file per IVP method)  
+- ode_bvp/ (theory_bvp.md, theory_shooting.md, theory_finite-differences-bvp.md)  
 - theory_error_analysis.md *(future)*  
 
 ---
@@ -31,7 +32,6 @@ Technical documentation of NA‑Engine’s numerical modules and internal implem
 - backend_nm_interpolation.md  
 - backend_nm_integration.md  
 - backend_nm_derivatives.md  
-- backend_nm_ode.md  
 - backend_nm_error_layer.md  
 
 ---

@@ -190,7 +190,8 @@ Each numerical domain (interpolation, integration, ODE, etc.) has its own execut
 ```
 InterpolationExecutor
 IntegrationExecutor
-ODEExecutor
+IVPExecutor
+BVPExecutor
 LinearAlgebraExecutor
 NonLinearExecutor
 NumericalDerivativeExecutor
