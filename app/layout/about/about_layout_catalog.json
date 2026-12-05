@@ -33,21 +33,13 @@
 
     "documentation_title": "Documentation",
     "documentation_description": [
-<<<<<<< HEAD
         "BRUNO includes integrated theoretical documentation.",
-=======
-        "NA‑Engine includes integrated theoretical documentation.",
->>>>>>> qa
         "You can access it from the 'Theory Documentation' section."
     ],
 
     "project_notes_title": "Project Notes",
     "project_notes_description": [
-<<<<<<< HEAD
         "BRUNO is a modular and extensible tool for numerical analysis.",
-=======
-        "NA‑Engine is a modular and extensible tool for numerical analysis.",
->>>>>>> qa
         "Built with Python 3.12 and Dash.",
         "Its architecture separates UI, validation, execution, and rendering to ensure maintainability and scalability."
     ],
