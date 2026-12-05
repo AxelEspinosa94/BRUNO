@@ -49,7 +49,7 @@ All errors follow this structure:
   "error_type": "ValidationError",
   "message": "x0 must be a real number.",
   "context": {
-    "method": "ode",
+    "method": "ode_ivp",
     "input_data": { ... }
   }
 }

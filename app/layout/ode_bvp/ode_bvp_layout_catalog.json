@@ -1,0 +1,42 @@
+{
+    "custom_module": "bvp",
+    "supported_methods": [
+        "shooting",
+        "finite_differences"
+    ],
+    "iteration_methods": {
+        "shooting": ["newton", "secant"],
+        "finite_differences": ["newton"]
+    },
+    "initial_slope_methods": ["shooting"],
+    "component_map": {
+        "method_selector": "app.layout.ode_bvp.components.bvp_method.bvp_method",
+        "input_mode": "app.layout.ode_bvp.components.bvp_input_mode.bvp_input_mode",
+        "input_area": "app.layout.ode_bvp.components.bvp_input_area.bvp_input_area",
+        "run_button": "app.layout.ode_bvp.components.bvp_btn.bvp_run_btn"
+    },
+    "component_params": {
+        "method_selector": {
+            "options": "method_selector_options"
+        },
+        "input_mode": {
+            "options": "input_mode_selector_options"
+        }
+    },
+    "method_selector_options": [
+        {"label": "Shooting",            "value": "shooting"},
+        {"label": "Finite Differences",  "value": "finite_differences"}
+    ],
+    "input_mode_selector_options": [{"label": "Function f(x, y, y1)", "value": "function"}],
+    "header_contents": {
+        "h2": "Differential Equations — Boundary Value Problems",
+        "p": "An initial value problem knows where it starts; a boundary value problem only knows where it must arrive. Between both ends, the whole solution has to be found at once."
+    },
+    "layout_structure": [
+        "method_selector",
+        "input_mode",
+        "input_area",
+        "run_button",
+        "result_area"
+    ]
+}

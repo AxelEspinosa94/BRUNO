@@ -11,7 +11,8 @@ def register_navigation_callbacks(app):
         "section-linear-algebra",
         "section-numerical-derivative",
         "section-nonlinear",
-        "section-odes",
+        "section-ode-ivp",
+        "section-ode-bvp",
         "section-docs",
         "section-about",
     ]
@@ -25,7 +26,8 @@ def register_navigation_callbacks(app):
         "tab-linear-algebra",
         "tab-numerical-derivative",
         "tab-nonlinear",
-        "tab-odes",
+        "tab-ode-ivp",
+        "tab-ode-bvp",
         "tab-docs",
         "tab-about",
         # Home Dashboard
@@ -35,8 +37,10 @@ def register_navigation_callbacks(app):
         "go-linear-algebra",
         "go-numerical-derivative",
         "go-nonlinear",
-        "go-odes",
+        "go-ode-ivp",
+        "go-ode-bvp",
         "open-docs",
+        "tab-ode-ivp",
     ]
 
     # Mapeo dinámico: botón → índice de sección
@@ -48,9 +52,10 @@ def register_navigation_callbacks(app):
         "tab-linear-algebra": 3,
         "tab-numerical-derivative": 4,
         "tab-nonlinear": 5,
-        "tab-odes": 6,
-        "tab-docs": 7,
-        "tab-about": 8,
+        "tab-ode-ivp": 6,
+        "tab-ode-bvp": 7,
+        "tab-docs": 8,
+        "tab-about": 9,
         # Home Dashboard
         "home-start-btn": 1,  # Comenzar → Interpolación
         "go-interpolation": 1,
@@ -58,9 +63,10 @@ def register_navigation_callbacks(app):
         "go-linear-algebra": 3,
         "go-numerical-derivative": 4,
         "go-nonlinear": 5,
-        "go-odes": 6,
-        "open-docs": 7,
-        "go-about": 8,
+        "go-ode-ivp": 6,
+        "go-ode-bvp": 7,
+        "open-docs": 8,
+        "go-about": 9,
     }
 
     @app.callback(

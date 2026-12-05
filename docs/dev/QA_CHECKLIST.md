@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 
 ---
 
@@ -146,6 +145,7 @@ Validate input safety:
 ---
 
 =======
+>>>>>>> qa
 
 ---
 
@@ -292,4 +292,3 @@ Validate input safety:
 
 ---
 
->>>>>>> qa

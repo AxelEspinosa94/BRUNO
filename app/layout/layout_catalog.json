@@ -6,7 +6,8 @@
         "linear_algebra": "app.layout.linear_algebra_layout.linear_algebra_section",
         "derivative": "app.layout.numerical_derivative_layout.derivative_section",
         "nonlinear": "app.layout.non_linear_layout.nonlinear_section",
-        "odes": "app.layout.ode_layout.ode_section",
+        "ode_ivp": "app.layout.ode_ivp.ode_ivp_layout.ode_ivp_section",
+        "ode_bvp": "app.layout.ode_bvp.ode_bvp_layout.ode_bvp_section",
         "docs": "app.layout.docs.docs_layout.docs_section",
         "about": "app.layout.about.about_layout.about_section"
     }

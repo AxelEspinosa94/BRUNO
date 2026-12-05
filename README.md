@@ -1,7 +1,7 @@
 
 ---
 
-# 📘 **NA‑Engine — Numerical Analysis Engine (Python 3.12, MIT License)**
+# 📘 **BRUNO — Numerical Analysis Engine (Python 3.12, MIT License)**
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.12-blue?logo=python&logoColor=white" />
@@ -17,7 +17,7 @@
 
 # 🧩 Overview
 
-**NA‑Engine** is a modular, extensible, and interactive engine for solving **Numerical Methods**, **Numerical Analysis**, and **Differential Equations** problems.  
+**BRUNO** is a modular, extensible, and interactive engine for solving **Numerical Methods**, **Numerical Analysis**, and **Differential Equations** problems.  
 Built with **Python 3.12** and powered by **Dash**, it provides automated computations, mathematical rendering, plotting, and structured outputs for academic, scientific, and engineering use.
 
 Its architecture is fully layered, separating:
@@ -46,14 +46,13 @@ This makes the engine highly testable, maintainable, and easy to extend.
 - **Interpolation**: Newton, Lagrange, Cubic Splines, Hermite  
 - **Numerical Integration**: Simpson, Trapezoidal  
 - **Non‑linear Systems**: Fixed Point, Bisection, Secant, Newton–Raphson, False Position  
-- **Differential Equations**:
-  - Euler  
-  - Heun  
-  - RK2, RK4  
-  - RKF45  
-  - Systems of ODEs  
-  - Shooting & Finite Differences (BVP)  
+- **Differential Equations — IVP** (`ode_ivp`):
+  - Euler, Heun, RK2, RK4  
+  - RK4 for systems of ODEs  
   - Adams–Bashforth & Adams–Moulton  
+- **Differential Equations — BVP** (`ode_bvp`):
+  - Shooting (linear superposition, Newton, secant)  
+  - Finite Differences (linear and nonlinear)  
 - **Matrix Methods**: LU, Cholesky, Gauss, Inverse, Determinant  
 - **Numerical Derivatives**: forward, backward, central, higher‑order  
 
@@ -73,7 +72,7 @@ This makes the engine highly testable, maintainable, and easy to extend.
 # 📁 Repository Structure
 
 ```
-NA-Engine/
+BRUNO/
 │
 ├── app/
 │   ├── app.py
@@ -154,7 +153,7 @@ http://127.0.0.1:8050/
 
 # 🧠 Architecture Overview
 
-NA‑Engine follows a clean, scalable architecture based on **layered contracts**.
+BRUNO follows a clean, scalable architecture based on **layered contracts**.
 
 ### 🔹 Dash UI Layer
 Layouts + callbacks, fully decoupled from numerical logic.
@@ -212,6 +211,39 @@ Validate:
 ---
 
 # Release Notes
+
+### BRUNO v0.5.0 — Stage 5 Minor 5: ODE BVP Module in Catalog-based approach + Legacy ODE Removal
+**Release date:** TBD
+
+#### Added
+- New `ode_bvp` module (constructor, validator, executor, theory and UI) for two-point boundary value problems `y'' = f(x, y, y1)` with Dirichlet conditions.
+- Validator warnings channel: validators and executors can report non-blocking warnings; `NumericalMethod` adds them to the outcome (`"warnings"`) and logs them, and `UIContract` shows them above the result or the error. Modules that do not report warnings are unchanged.
+
+#### Removed
+- Legacy `ode` module and its registration in `core/method_catalog.json`:
+  - `core/ode/ODE.py`
+  - `strategies/executors/ode_executors.py`, `strategies/validators/ode_validators.py`
+  - `app/layout/ode_layout.py`, `app/callbacks/ode_callbacks.py`, `app/tooltips/ode.py` (and their references in `app.py`, `base_layout.py`, `home_layout.py`, `layout_catalog.json`, `navigation_callbacks.py`, `tooltips/__init__.py`)
+  - `tests/stress/test_ode_UI_stress.py` and the legacy parity tests in `test_ode_ivp_STAGE-5.py` / `test_ode_bvp_STAGE-5.py`
+  - Legacy docs: `docs/theory/ode/`, `docs/modules/ode.md`, `docs/backend/backend_nm_ODE.md`, `docs/tests/ode_stress_tests.md`
+
+#### Improved
+- CI: the test tier is resolved from the pull request target branch, so PRs into `dev`, `qa` and `main` run their own test suites; branches without environment prefix (`feature/**`, `fix/**`, `bug/**`) run lint, format and DEV tests; a single `ci-result` check summarizes the run, and tagging after a merge into `main` runs in its own workflow.
+
+### BRUNO v0.4.0 — Stage 5 Minor 4: ODE IVP Module Refactor into Catalog-based approach
+
+#### Added
+- New `ode_ivp` module (constructor, validator, executor, theory docs and ui banners) following the catalog-based architecture, built in parallel to the legacy `ode` module so the latter keeps working during the migration.
+- Theory documents for IVP fundamentals and every IVP method (`docs/theory/ode_ivp/`).
+
+### v0.3.0 — Stage 5 Minor 3: Integral N-Dimensional Extension + Monte Carlo addition in Integration Module
+
+#### Added
+- Extended Trapezoid, Simpson, Romberg, Gauss-Legendre and Clenshaw-Curtis to the calculation of multivariable functions
+  - $x_{i}$ use of variables added when integrating
+  - Extended interval attribute to bounds (set of intervals) for calculation
+  - $\mathcal{R}^{2}$ and $\mathcal{R}^{3}$ plots renderization
+- New Monte Carlo integration method added to the Integration module that follows current architecture.
 
 ### v0.2.0 — Stage 5 Minor 2: Integral, Documentation and About Refactoring into Catalog-based approach + Clenshaw-Curtis Quadrature addition in Integration Module
 - Catalog-based UI for Integration, Documentation, and About modules

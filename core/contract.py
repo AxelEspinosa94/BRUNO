@@ -14,6 +14,8 @@ class UIContract:
         self.renderer = renderer or Renderer()
 
     def resolve(self, calculation_mode: str, outcome: Dict[str, Any]) -> html.Div:
+        warnings = outcome.get("warnings") or []
+
         if outcome.get("status") == "error":
             payload = self.renderer.render(
                 calculation_mode,
@@ -25,14 +27,32 @@ class UIContract:
                     },
                 },
             )
-            return build_result_view(payload)
+            error_view = build_result_view(payload)
+            if not warnings:
+                return error_view
+            # The warning usually explains the error (e.g. a singular problem)
+            return html.Div([self._block_warnings(warnings), error_view])
 
         payload = self.renderer.render(calculation_mode, outcome.get("result", {}))
 
         # resultado compuesto: construir bloques independientes
         blocks = self._build_blocks(calculation_mode, payload)
+        if warnings:
+            blocks.insert(0, self._block_warnings(warnings))
 
         return html.Div(blocks, className="result-container")
+
+    # ------------------------------------------------------------------
+    # Advertencias del validador (no bloquean el cálculo)
+    # ------------------------------------------------------------------
+    def _block_warnings(self, warnings: list) -> html.Div:
+        return html.Div(
+            className="result-warning",
+            children=[
+                html.Strong("Advertencia" if len(warnings) == 1 else "Advertencias"),
+                html.Ul([html.Li(message) for message in warnings]),
+            ],
+        )
 
     # ------------------------------------------------------------------
     # Bloques
@@ -180,7 +200,16 @@ class UIContract:
         tooltip = payload.get("tooltip", "")
         expression = payload["content"]
 
-        md = f"```\n{expression}\n```"
+        if payload.get("format") == "latex":
+            # Display mode: accept "$...$" or "$$...$$" or a bare LaTeX string
+            body = expression.strip().strip("$").strip()
+            content = dcc.Markdown(
+                f"$$\n{body}\n$$", className="result-expression", mathjax=True
+            )
+        else:
+            content = dcc.Markdown(
+                f"```\n{expression}\n```", className="result-expression"
+            )
 
         return html.Div(
             [
@@ -191,7 +220,7 @@ class UIContract:
                         Tooltip(tooltip).render() if tooltip else None,
                     ],
                 ),
-                dcc.Markdown(md, className="result-expression"),
+                content,
             ]
         )
 
