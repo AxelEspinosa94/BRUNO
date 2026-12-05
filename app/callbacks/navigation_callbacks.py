@@ -40,6 +40,7 @@ def register_navigation_callbacks(app):
         "go-ode-ivp",
         "go-ode-bvp",
         "open-docs",
+        "tab-ode-ivp",
     ]
 
     # Mapeo dinámico: botón → índice de sección
