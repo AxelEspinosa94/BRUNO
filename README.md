@@ -212,9 +212,33 @@ Validate:
 
 # Release Notes
 
-## v0.3.0 — Stage 5 Minor 3: Integral N-Dimensional Extension + Monte Carlo addition in Integration Module
+### BRUNO v0.5.0 — Stage 5 Minor 5: ODE BVP Module in Catalog-based approach + Legacy ODE Removal
+**Release date:** TBD
 
-### Added
+#### Added
+- New `ode_bvp` module (constructor, validator, executor, theory and UI) for two-point boundary value problems `y'' = f(x, y, y1)` with Dirichlet conditions.
+- Validator warnings channel: validators and executors can report non-blocking warnings; `NumericalMethod` adds them to the outcome (`"warnings"`) and logs them, and `UIContract` shows them above the result or the error. Modules that do not report warnings are unchanged.
+
+#### Removed
+- Legacy `ode` module and its registration in `core/method_catalog.json`:
+  - `core/ode/ODE.py`
+  - `strategies/executors/ode_executors.py`, `strategies/validators/ode_validators.py`
+  - `app/layout/ode_layout.py`, `app/callbacks/ode_callbacks.py`, `app/tooltips/ode.py` (and their references in `app.py`, `base_layout.py`, `home_layout.py`, `layout_catalog.json`, `navigation_callbacks.py`, `tooltips/__init__.py`)
+  - `tests/stress/test_ode_UI_stress.py` and the legacy parity tests in `test_ode_ivp_STAGE-5.py` / `test_ode_bvp_STAGE-5.py`
+  - Legacy docs: `docs/theory/ode/`, `docs/modules/ode.md`, `docs/backend/backend_nm_ODE.md`, `docs/tests/ode_stress_tests.md`
+
+#### Improved
+- CI: the test tier is resolved from the pull request target branch, so PRs into `dev`, `qa` and `main` run their own test suites; branches without environment prefix (`feature/**`, `fix/**`, `bug/**`) run lint, format and DEV tests; a single `ci-result` check summarizes the run, and tagging after a merge into `main` runs in its own workflow.
+
+### BRUNO v0.4.0 — Stage 5 Minor 4: ODE IVP Module Refactor into Catalog-based approach
+
+#### Added
+- New `ode_ivp` module (constructor, validator, executor, theory docs and ui banners) following the catalog-based architecture, built in parallel to the legacy `ode` module so the latter keeps working during the migration.
+- Theory documents for IVP fundamentals and every IVP method (`docs/theory/ode_ivp/`).
+
+### v0.3.0 — Stage 5 Minor 3: Integral N-Dimensional Extension + Monte Carlo addition in Integration Module
+
+#### Added
 - Extended Trapezoid, Simpson, Romberg, Gauss-Legendre and Clenshaw-Curtis to the calculation of multivariable functions
   - $x_{i}$ use of variables added when integrating
   - Extended interval attribute to bounds (set of intervals) for calculation

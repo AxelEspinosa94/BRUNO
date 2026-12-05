@@ -3,7 +3,7 @@
 ---
 
 ## BRUNO v0.5.0 (Unreleased) — Stage 5 Minor 5: ODE BVP Module in Catalog-based approach + Legacy ODE Removal
-**Release date:** TBD
+**Release date:** 2026-12-05
 
 ### Added
 - New `ode_bvp` module (constructor, validator, executor and UI) for two-point boundary value problems `y'' = f(x, y, y1)` with Dirichlet conditions.
@@ -57,7 +57,7 @@ Upcoming work will target:
 ---
 
 ## BRUNO v0.4.0 — Stage 5 Minor 4: ODE IVP Module Refactor into Catalog-based approach
-**Release date:** TBD
+**Release date:** 2026-11-15
 
 ### Added
 - New `ode_ivp` module (constructor, validator and executor) following the catalog-based architecture, built in parallel to the legacy `ode` module so the latter keeps working during the migration.
