@@ -11,13 +11,10 @@ def build_function(func_str: str, symbols: List[str] = None):
     Build a numpy-vectorized callable from a sympy expression.
     If symbols is None, assume single variable 'x'.
     If symbols provided, create lambdify with those symbols in order.
-<<<<<<< HEAD
 
     Raises ConstructionError if the expression cannot be parsed or uses
     symbols outside `symbols`. Unused symbols are allowed here; modules that
     need every symbol to appear (e.g. integration) check that separately.
-=======
->>>>>>> qa
     """
     if not isinstance(func_str, str) or not func_str.strip():
         raise ConstructionError("Function must be a non-empty string.")
@@ -25,7 +22,6 @@ def build_function(func_str: str, symbols: List[str] = None):
     if symbols is None:
         symbols = ["x"]
 
-<<<<<<< HEAD
     syms = sp.symbols(list(symbols))  # always a list, even for one symbol
 
     try:
@@ -49,10 +45,6 @@ def build_function(func_str: str, symbols: List[str] = None):
         raise ConstructionError(
             f"Function uses unknown symbols {unknown}; allowed: {list(symbols)}.{hint}"
         )
-=======
-    syms = sp.symbols(" ".join(symbols))
-    f_sym = sp.sympify(func_str)
->>>>>>> qa
 
     # If constant
     if f_sym.is_Number:
@@ -94,7 +86,6 @@ def build_grid(
     y = f(*grids)  # broadcasting elemento a elemento gracias a lambdify
 
     return grids, y
-<<<<<<< HEAD
 
 
 def ode_symbols(m: int) -> List[str]:
@@ -125,5 +116,3 @@ def build_ode_function(funcs: Union[str, List[str]]):
         return np.array([f(x, *y) for f in fs], dtype=float)
 
     return F, names
-=======
->>>>>>> qa
