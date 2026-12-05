@@ -20,24 +20,14 @@ on:
       - dev
       - qa
       - main
-<<<<<<< HEAD
       - "feature/**"
       - "fix/**"
       - "bug/**"
-=======
-      - feature/dev/**
-      - feature/qa/**
-      - feature/main/**
-      - fix/dev/**
-      - fix/qa/**
-      - fix/main/**
->>>>>>> dev
   pull_request:
     branches:
       - dev
       - qa
       - main
-<<<<<<< HEAD
 
 concurrency:
   group: ci-${{ github.event.pull_request.number || github.ref }}
@@ -49,32 +39,17 @@ permissions:
 env:
   PYTHONUTF8: "1"
   PYTHONIOENCODING: "utf-8"
-=======
-      - feature/dev/**
-      - feature/qa/**
-      - feature/main/**
-      - fix/dev/**
-      - fix/qa/**
-      - fix/main/**
->>>>>>> dev
 
 jobs:
 
   # ───────────────────────────────────────────────
-<<<<<<< HEAD
   # RESOLVE — decide the test tier for this run
   # ───────────────────────────────────────────────
   resolve:
-=======
-  # LINT — flake8 (independiente)
-  # ───────────────────────────────────────────────
-  lint:
->>>>>>> dev
     runs-on: ubuntu-latest
     outputs:
       tier: ${{ steps.tier.outputs.tier }}
     steps:
-<<<<<<< HEAD
       - id: tier
         env:
           EVENT: ${{ github.event_name }}
@@ -107,14 +82,6 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-=======
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
->>>>>>> dev
       - name: Install dependencies
         run: pip install -r requirements.txt
       - name: Run flake8
@@ -136,68 +103,8 @@ jobs:
         run: pip install -r requirements.txt
       - name: Run Black + isort checks
         run: |
-<<<<<<< HEAD
           python -m black --check core strategies app tests
           python -m isort --check-only core strategies app tests
-=======
-          pip install -r requirements.txt
-
-      - name: Run flake8
-        run: |
-          python -m flake8 .
-
-
-  # ───────────────────────────────────────────────
-  # COMMON — Formatting check (Black + isort)
-  # ───────────────────────────────────────────────
-  check-format:
-    needs: lint
-    runs-on: ubuntu-latest
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Install dependencies
-        run: |
-          pip install -r requirements.txt
-
-      - name: Run Black + isort checks
-        run: |
-          python -m black --check core strategies app tests
-          python -m isort --check-only core strategies app tests
-
-
-  # ───────────────────────────────────────────────
-  # DEV — Fast tests (Linux only)
-  # ───────────────────────────────────────────────
-  dev-tests:
-    needs: check-format
-    if: startsWith(github.ref, 'refs/heads/dev') ||
-        startsWith(github.ref, 'refs/heads/feature/dev') ||
-        startsWith(github.ref, 'refs/heads/fix/dev')
-    runs-on: ubuntu-latest
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Install dependencies
-        run: |
-          pip install -r requirements.txt
-
-      - name: Run unit tests
-        run: pytest tests/unit -q
-
-      - name: Run integration tests
-        run: pytest tests/integration -q
->>>>>>> dev
 
   # ───────────────────────────────────────────────
   # DEV — fast tests (Linux only)
@@ -220,20 +127,12 @@ jobs:
         run: pytest tests/integration -q
       - name: Run stress tests
         run: pytest tests/stress -q
-<<<<<<< HEAD
       - name: Run performance tests
         run: pytest tests/performance -q
-=======
-
-      - name: Run performance tests
-        run: pytest tests/performance -q
-      
->>>>>>> dev
       - name: Run regression tests
         run: pytest tests/regression -q
 
   # ───────────────────────────────────────────────
-<<<<<<< HEAD
   # QA — full tests (multiplatform + verbose stress)
   # ───────────────────────────────────────────────
   qa-tests:
@@ -241,21 +140,10 @@ jobs:
     if: needs.resolve.outputs.tier == 'qa'
     strategy:
       fail-fast: false
-=======
-  # QA — Full tests (multiplatform + stress)
-  # ───────────────────────────────────────────────
-  qa-tests:
-    needs: check-format
-    if: startsWith(github.ref, 'refs/heads/qa') ||
-        startsWith(github.ref, 'refs/heads/feature/qa') ||
-        startsWith(github.ref, 'refs/heads/fix/qa')
-    strategy:
->>>>>>> dev
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
         python: ["3.12"]
     runs-on: ${{ matrix.os }}
-<<<<<<< HEAD
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -314,106 +202,3 @@ jobs:
             echo "::error::At least one CI job failed or was cancelled."
             exit 1
           fi
-=======
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: ${{ matrix.python }}
-
-      - name: Install dependencies
-        run: |
-          pip install -r requirements.txt
-
-      - name: Run unit tests
-        run: pytest tests/unit -q
-
-      - name: Run integration tests
-        run: pytest tests/integration -q
-
-      - name: Run stress tests
-        run: pytest tests/stress -vv -s --tb=long --full-trace
-
-      - name: Run performance tests
-        run: pytest tests/performance -vv -s --tb=long --full-trace
-
-      - name: Run regression tests
-        run: pytest tests/regression -vv -s --tb=long --full-trace
-
-  # ───────────────────────────────────────────────
-  # MAIN — Final validation before release
-  # ───────────────────────────────────────────────
-  main-tests:
-    needs: check-format
-    if: startsWith(github.ref, 'refs/heads/main') ||
-        startsWith(github.ref, 'refs/heads/feature/main') ||
-        startsWith(github.ref, 'refs/heads/fix/main')
-    strategy:
-      matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
-        python: ["3.12"]
-    runs-on: ${{ matrix.os }}
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: ${{ matrix.python }}
-
-      - name: Install dependencies
-        run: |
-          pip install -r requirements.txt
-
-      - name: Run full test suite
-        env:
-          PYTHONUTF8: "1"
-          PYTHONIOENCODING: "utf-8"
-        run: pytest -vv -s --tb=long --full-trace
-
-
-  # ───────────────────────────────────────────────
-  # AUTO-TAGGING — PATCH or MINOR based on PR label
-  # ───────────────────────────────────────────────
-  auto-tag:
-    needs: main-tests
-    if: github.event_name == 'pull_request' &&
-        github.event.pull_request.merged == true &&
-        startsWith(github.ref, 'refs/heads/main')
-    runs-on: ubuntu-latest
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Determine tag type
-        id: tagtype
-        run: |
-          if echo "${{ github.event.pull_request.labels }}" | grep -q "release:minor"; then
-            echo "type=minor" >> $GITHUB_OUTPUT
-          else
-            echo "type=patch" >> $GITHUB_OUTPUT
-          fi
-
-      - name: Compute next version
-        id: version
-        run: |
-          CURRENT=$(git describe --tags --abbrev=0)
-          BASE=${CURRENT#v}
-          IFS='.' read -r MAJOR MINOR PATCH <<< "$BASE"
-
-          if [ "${{ steps.tagtype.outputs.type }}" = "minor" ]; then
-            MINOR=$((MINOR+1))
-            PATCH=0
-          else
-            PATCH=$((PATCH+1))
-          fi
-
-          echo "next=v${MAJOR}.${MINOR}.${PATCH}" >> $GITHUB_OUTPUT
-
-      - name: Create and push tag
-        run: |
-          git tag -a "${{ steps.version.outputs.next }}" -m "Release ${{ steps.version.outputs.next }}"
-          git push origin "${{ steps.version.outputs.next }}"
->>>>>>> dev
