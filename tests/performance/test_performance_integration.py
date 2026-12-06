@@ -1,3 +1,4 @@
+import statistics
 import time
 
 import pytest
@@ -65,6 +66,21 @@ def make_outcome(method: str, function: str, interval: list, n: int):
     return outcome, elapsed
 
 
+# Diferencia absoluta (s) por debajo de la cual no se evalúa el cociente
+ABS_TOLERANCE = 0.005
+
+
+def median_time(method: str, n: int, repeats: int = 5) -> float:
+    """
+    Mediana de `repeats` ejecuciones tras una de calentamiento (cachés de sympy,
+    lambdify y numpy), midiendo solo execute() como en test_performance.
+    """
+    make_outcome(method, "sin(x)", [0, 10], n)
+    return statistics.median(
+        make_outcome(method, "sin(x)", [0, 10], n)[1] for _ in range(repeats)
+    )
+
+
 # ────────────────────────────────────────────────────────────────
 # PERFORMANCE: tiempo de ejecución
 # ────────────────────────────────────────────────────────────────
@@ -102,19 +118,14 @@ def test_performance_determinismo(method):
     No exactos, pero no deben diferir por órdenes de magnitud.
     """
     n = N_PERF[method]
-
-    t1_start = time.perf_counter()
-    make_outcome(method, "sin(x)", [0, 10], n)
-    t1 = time.perf_counter() - t1_start
-
-    t2_start = time.perf_counter()
-    make_outcome(method, "sin(x)", [0, 10], n)
-    t2 = time.perf_counter() - t2_start
-
+    t1, t2 = median_time(method, n), median_time(method, n)
     ratio = max(t1, t2) / min(t1, t2)
 
-    # Aceptamos hasta 2x de variación por ruido del sistema
-    assert ratio < 2.0, f"Variación temporal excesiva: {ratio:.2f}x"
+    # Con tiempos de pocos ms el cociente es puro ruido del runner: se acepta
+    # una diferencia absoluta pequeña o hasta 3x (mismo criterio que ODE IVP/BVP)
+    assert (
+        abs(t1 - t2) < ABS_TOLERANCE or ratio < 3.0
+    ), f"Variación temporal excesiva: {ratio:.2f}x ({t1:.4f}s vs {t2:.4f}s)"
 
 
 # ────────────────────────────────────────────────────────────────
