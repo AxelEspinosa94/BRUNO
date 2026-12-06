@@ -1,0 +1,21 @@
+{
+  "SUPPORTED_METHODS": [
+    "shooting",
+    "finite_differences"
+  ],
+  "common_rules": [
+    "strategies.validators.ode_bvp.rules.common_rules.validate_min_steps",
+    "strategies.validators.ode_bvp.rules.common_rules.validate_finite_coefficients",
+    "strategies.validators.ode_bvp.rules.common_rules.validate_uniqueness"
+  ],
+  "shooting": {
+    "params": { "min_steps": 1, "nodes": "rk4" },
+    "rules": []
+  },
+  "finite_differences": {
+    "params": { "min_steps": 2, "nodes": "interior" },
+    "rules": [
+      "strategies.validators.ode_bvp.rules.finite_differences.validate_step_size"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "SUPPORTED_METHODS": [
+    "shooting",
+    "finite_differences"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "SUPPORTED_METHODS": [
+    "shooting",
+    "finite_differences"
+  ],
+  "shooting": {
+    "executor": "strategies.executors.ode_bvp.methods.shooting.run_shooting",
+    "params": { "tableau": "rk4" },
+    "expression": {
+      "linear": "$y = u + \\frac{\\beta - u(b)}{v(b)}\\,v$",
+      "nonlinear": "$\\phi(t) = y(b; t) - \\beta = 0,\\quad t = y'(a)$"
+    }
+  },
+  "finite_differences": {
+    "executor": "strategies.executors.ode_bvp.methods.finite_differences.run_finite_differences",
+    "params": {},
+    "expression": {
+      "linear": "$-\\left(1 + \\tfrac{h}{2}p_i\\right)w_{i-1} + \\left(2 + h^2 q_i\\right)w_i - \\left(1 - \\tfrac{h}{2}p_i\\right)w_{i+1} = -h^2 r_i$",
+      "nonlinear": "$J(\\mathbf{w}^{(k)})\\,\\mathbf{v}^{(k)} = -\\mathbf{F}(\\mathbf{w}^{(k)})$"
+    }
+  }
+}

@@ -11,12 +11,12 @@ from core.exceptions import ConstructionError, ExecutionError, ValidationError
 
 def test_normalize_validation_error():
     exc = ValidationError("invalid input")
-    result = ErrorNormalizer.normalize(exc, "ode", {"x0": "abc"})
+    result = ErrorNormalizer.normalize(exc, "ode_ivp", {"x0": "abc"})
 
     assert result["status"] == "error"
     assert result["error_type"] == "ValidationError"
     assert result["message"] == "invalid input"
-    assert result["context"]["method"] == "ode"
+    assert result["context"]["method"] == "ode_ivp"
 
 
 def test_normalize_execution_error():
@@ -36,21 +36,21 @@ def test_normalize_math_error():
 
 def test_normalize_syntax_error():
     exc = SyntaxError("invalid syntax")
-    result = ErrorNormalizer.normalize(exc, "ode", {})
+    result = ErrorNormalizer.normalize(exc, "ode_ivp", {})
 
     assert result["error_type"] == "FunctionSyntaxError"
 
 
 def test_normalize_name_error():
     exc = NameError("name 'xp' is not defined")
-    result = ErrorNormalizer.normalize(exc, "ode", {})
+    result = ErrorNormalizer.normalize(exc, "ode_ivp", {})
 
     assert result["error_type"] == "FunctionNameError"
 
 
 def test_normalize_internal_error():
     exc = RuntimeError("unexpected failure")
-    result = ErrorNormalizer.normalize(exc, "ode", {})
+    result = ErrorNormalizer.normalize(exc, "ode_ivp", {})
 
     assert result["error_type"] == "InternalError"
 
@@ -120,7 +120,7 @@ def test_execute_success_format():
 
 def test_error_format_contains_required_fields():
     exc = ValidationError("bad input")
-    result = ErrorNormalizer.normalize(exc, "ode", {"x0": 10})
+    result = ErrorNormalizer.normalize(exc, "ode_ivp", {"x0": 10})
 
     assert set(result.keys()) == {"status", "error_type", "message", "context"}
     assert "method" in result["context"]
@@ -139,6 +139,6 @@ def test_normalize_construction_error():
 
 def test_construction_error_is_not_validation_error():
     exc = ConstructionError("bad structure")
-    result = ErrorNormalizer.normalize(exc, "ode", {})
+    result = ErrorNormalizer.normalize(exc, "ode_ivp", {})
 
     assert result["error_type"] != "ValidationError"

@@ -12,8 +12,8 @@ from .interpolation_layout import interpolation_section
 from .linear_algebra_layout import linear_algebra_section
 from .non_linear_layout import nonlinear_section
 from .numerical_derivative_layout import derivative_section
+from .ode_bvp.ode_bvp_layout import ode_bvp_section
 from .ode_ivp.ode_ivp_layout import ode_ivp_section
-from .ode_layout import ode_section
 
 # base = os.path.dirname(__file__)
 # path = os.path.join(base, "layout_catalog.json")
@@ -90,10 +90,8 @@ layout = html.Div(
                 html.Button(
                     "Nonlinear Equations", id="tab-nonlinear", className="nav-btn"
                 ),
-                html.Button(
-                    "Differential Equations", id="tab-odes", className="nav-btn"
-                ),
                 html.Button("ODE (IVP)", id="tab-ode-ivp", className="nav-btn"),
+                html.Button("ODE (BVP)", id="tab-ode-bvp", className="nav-btn"),
                 html.Button("Documentation", id="tab-docs", className="nav-btn"),
                 html.Button("About", id="tab-about", className="nav-btn"),
                 html.Button("Tema", id="toggle-theme", className="nav-btn"),
@@ -136,12 +134,14 @@ layout = html.Div(
                     children=[nonlinear_section],
                 ),
                 html.Section(
-                    id="section-odes", className="section", children=[ode_section]
-                ),
-                html.Section(
                     id="section-ode-ivp",
                     className="section",
                     children=[ode_ivp_section],
+                ),
+                html.Section(
+                    id="section-ode-bvp",
+                    className="section",
+                    children=[ode_bvp_section],
                 ),
                 html.Section(
                     id="section-docs", className="section", children=[docs_section]

@@ -2,7 +2,7 @@
 Adams-Bashforth (explicit) and Adams-Moulton (PECE) multistep methods.
 
 Starting values come from an explicit RK method (RK4 by default), as described in
-docs/theory/ode_ivp/theory_adams-bashford.md and theory_adams-moulton-2.md.
+docs/theory/ode_ivp/theory_adams-bashford.md and theory_adams-moulton.md.
 """
 
 import numpy as np

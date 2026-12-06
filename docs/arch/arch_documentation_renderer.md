@@ -33,10 +33,13 @@ docs/
       ├── integration/
       │     ├── trapezoid_simple.md
       │     └── ...
-      ├── ode/
-      │     ├── euler.md
-      │     ├── rk2.md
-      │     ├── rk4.md
+      ├── ode_ivp/
+      │     ├── theory_euler.md
+      │     ├── theory_rk4.md
+      │     └── ...
+      ├── ode_bvp/
+      │     ├── theory_shooting.md
+      │     ├── theory_finite-differences-bvp.md
       │     └── ...
       └── nonlinear/
             ├── bisection.md
@@ -59,7 +62,8 @@ A dropdown listing all supported NA‑Engine modules:
 - Integration  
 - Linear Algebra  
 - Nonlinear Equations  
-- ODE  
+- ODE IVP  
+- ODE BVP  
 
 ### **3.2 Method Selector**
 Populated dynamically based on the selected module.  

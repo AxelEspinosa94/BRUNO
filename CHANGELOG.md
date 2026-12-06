@@ -2,8 +2,62 @@
 
 ---
 
-## BRUNO v0.4.0 (Unreleased) — Stage 5 Minor 4: ODE IVP Module Refactor into Catalog-based approach
-**Release date:** TBD
+## BRUNO v0.5.0 (Unreleased) — Stage 5 Minor 5: ODE BVP Module in Catalog-based approach + Legacy ODE Removal
+**Release date:** 2026-12-05
+
+### Added
+- New `ode_bvp` module (constructor, validator, executor and UI) for two-point boundary value problems `y'' = f(x, y, y1)` with Dirichlet conditions.
+  - Derivatives are written by order without quotes: `y1 = y'`, `y2 = y''`; quotes and `y2` on the right-hand side produce explicit hints.
+  - Methods: shooting (RK4, reusing `ode_ivp`'s `rk_solve`) and finite differences (tridiagonal, Thomas algorithm with dense fallback).
+  - Linearity is detected symbolically (sympy): linear problems use superposition / one linear system; nonlinear problems use Newton (variational equation, tridiagonal Jacobian) or secant, with symbolic `∂f/∂y` and `∂f/∂y1`.
+  - Optional `iteration` settings (`method`, `tol`, `max_iter`, `initial_slope`) with defaults.
+- Validator warnings channel: validators and executors can report non-blocking warnings; `NumericalMethod` adds them to the outcome (`"warnings"`) and logs them, and `UIContract` shows them above the result or the error. Modules that do not report warnings are unchanged.
+- BVP validator rules (catalog-driven, `rule(problem, params)`):
+  - errors: `N ≥ 2` for finite differences; `p`, `q`, `r` finite where each method evaluates them (interior nodes for finite differences, mesh + RK4 midpoints for shooting);
+  - warnings: uniqueness condition `q(x) ≥ 0` / `∂f/∂y ≥ 0`, and `h < 2/max|p|` for finite differences with a verified suggested `n`.
+- BVP executor safeguards: `v(b) ≈ 0` (no unique solution), divergence for a given initial slope, non-convergence within `max_iter`, singular systems; warning when shooting loses digits to a rapidly growing mode.
+- "ODE (BVP)" tab and Home card.
+- Theory documents for BVP fundamentals, shooting and finite differences (`docs/theory/ode_bvp/`).
+- Tests: `test_bvp_constructor.py`, `test_bvp_validator.py`, `test_bvp_executor.py`, `test_bvp_ui.py`, `test_warnings_channel.py`, `tests/integration/test_ode_bvp_STAGE-5.py`, `tests/performance/test_performance_ode_bvp.py`, `tests/stress/test_ode_bvp_UI_stress.py`.
+
+### Changed
+- The ODE module is split into two catalog-based modules: `ode_ivp` (initial value problems: Euler, Heun, RK2, RK4, RK4 for systems, Adams–Bashforth, Adams–Moulton) and `ode_bvp` (boundary value problems: shooting, finite differences). Every BVP method now lives in `ode_bvp`, reusing the `ode_ivp` RK solver.
+- The "ODE (IVP)" and "ODE (BVP)" tabs and Home cards replace the legacy "Differential Equations" tab; navigation indices are renumbered accordingly.
+- Docs module: the `ode` entry is replaced by `ode_ivp` and `ode_bvp`, which read `docs/theory/ode_ivp/` and `docs/theory/ode_bvp/` (including the general `theory_ivp.md` / `theory_bvp.md` pages).
+- `scripts/smoke_ode.py` runs one `ode_ivp` (RK4) and one `ode_bvp` (finite differences) example.
+- Architecture docs, README and error-layer examples reference `ode_ivp` / `ode_bvp` instead of `ode`.
+
+### Removed
+- Legacy `ode` module and its registration in `core/method_catalog.json`:
+  - `core/ode/ODE.py`
+  - `strategies/executors/ode_executors.py`, `strategies/validators/ode_validators.py`
+  - `app/layout/ode_layout.py`, `app/callbacks/ode_callbacks.py`, `app/tooltips/ode.py` (and their references in `app.py`, `base_layout.py`, `home_layout.py`, `layout_catalog.json`, `navigation_callbacks.py`, `tooltips/__init__.py`)
+  - `tests/stress/test_ode_UI_stress.py` and the legacy parity tests in `test_ode_ivp_STAGE-5.py` / `test_ode_bvp_STAGE-5.py`
+  - Legacy docs: `docs/theory/ode/`, `docs/modules/ode.md`, `docs/backend/backend_nm_ODE.md`, `docs/tests/ode_stress_tests.md`
+
+### Improved
+- CI: the test tier is resolved from the pull request target branch, so PRs into `dev`, `qa` and `main` run their own test suites; branches without environment prefix (`feature/**`, `fix/**`, `bug/**`) run lint, format and DEV tests; a single `ci-result` check summarizes the run, and tagging after a merge into `main` runs in its own workflow.
+
+### Fixed
+- `navigation_callbacks.py` listed `tab-ode-ivp` twice among the navigation inputs.
+- Docs module pointed to `adams-bashforth` and `adams-moulton-2`, which did not match the theory files (`theory_adams-bashford.md`, `theory_adams-moulton.md`); `theory_rk4-system.md` added to `docs/theory/ode_ivp/`.
+- `arch_constructor_layer.md` listed Linear Algebra under `core/ode/linearAlgebra/`; the path is `core/linearAlgebra/`.
+
+### Fixed (relative to the legacy `ode` module)
+- Legacy `shooting` integrated once with the user's `s0` and ignored `beta`, so `y(b) = β` was never enforced; `ode_bvp` iterates on the initial slope (or uses superposition when linear).
+- Legacy `finite_differences` evaluated `f(x_i, 0)`, so it only handled `y'' = f(x)`; `ode_bvp` supports `f(x, y, y1)`, linear and nonlinear.
+
+### Notes
+Upcoming work will target:
+
+- Renderer / UIContract generalization (shared with `ode_ivp`): `slope_at_a` and the `table` / `iterations` DataFrames are not rendered yet.
+- Neumann and Robin boundary conditions (`boundary.type`).
+- Physical logging for BRUNO (warnings are already emitted through `logging`).
+
+---
+
+## BRUNO v0.4.0 — Stage 5 Minor 4: ODE IVP Module Refactor into Catalog-based approach
+**Release date:** 2026-11-15
 
 ### Added
 - New `ode_ivp` module (constructor, validator and executor) following the catalog-based architecture, built in parallel to the legacy `ode` module so the latter keeps working during the migration.
@@ -118,11 +172,7 @@ Upcoming work will target:
 
 ---
 
-<<<<<<< HEAD
 ## BRUNO v0.1.5 — Stage 5 Patch 2: Unified Output Renderer + Matrix LaTeX + Header Upgrade
-=======
-## NA-Engine v0.1.5 — Stage 5 Patch 2: Unified Output Renderer + Matrix LaTeX + Header Upgrade
->>>>>>> dev
 **Release date:** 2026-08-04
 
 ### Added

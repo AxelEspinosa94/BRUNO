@@ -14,6 +14,8 @@
 
     "changelog_title": "Changelog",
     "changelog_items": [
+        "v0.5.0 — ODE Module BVP Creation and Refactoring + ODE Legacy Module Deprecation.",
+        "v0.4.0 — ODE Module IVP Creation and Refactoring",
         "v0.3.0 — Integral N-Dimensional Extension + Monte Carlo addition in Integration Module.",
         "v0.2.0 — Integral: Documentation and About Refactoring into Catalog-based approach + Clenshaw-Curtis Quadrature addition in Integration Module.",
         "v0.1.5 — Unified Output Renderer + Matrix LaTeX + Header Upgrade.",

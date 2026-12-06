@@ -135,9 +135,9 @@ Which is caught by `NumericalMethod` and normalized by `ErrorNormalizer` into:
 |-----------------|----------------------|---------------------------------------------|--------|
 | Interpolation   | `Interpolation`      | `core/interpolation/interpolation.py`       | yes    |
 | Integration     | `Integral`           | `core/integration/integral.py`              | no*    |
-| ODE (legacy)    | `ODE`                | `core/ode/ODE.py`                              | no*    |
 | ODE IVP         | `IVP`                | `core/ode_ivp/ode_ivp.py`                      | no*    |
-| Linear Algebra             | `linearAlgebra`                | `core/ode/linearAlgebra/linear-algebra.py`                              | no*    |
+| ODE BVP         | `BVP`                | `core/ode_bvp/ode_bvp.py`                      | no*    |
+| Linear Algebra             | `linearAlgebra`                | `core/linearAlgebra/linear-algebra.py`                              | no*    |
 | Non-Linear Equation             | `NonLinearEquation`                | `core/nonlinear/Non-linear-base.py`                              | no*    |
 | Numerical Derivative             | `NumericalDerivative`                | `core/derivative/numerical_derivative.py`                              | no*    |
 
