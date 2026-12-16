@@ -24,6 +24,7 @@ core/base_method_legacy.py
 docs/docs-structure.md
 estructura.txt
 .wsl2/
+scripts/tickets/
 
 # Distribution / packaging
 .Python
@@ -235,3 +236,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Exportes de pull_tickets.sh
+tickets_export/

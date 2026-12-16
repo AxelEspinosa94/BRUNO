@@ -2,7 +2,7 @@
 
 ---
 
-## BRUNO v0.5.0 (Unreleased) — Stage 5 Minor 5: ODE BVP Module in Catalog-based approach + Legacy ODE Removal
+## BRUNO v0.5.0 — Stage 5 Minor 5: ODE BVP Module in Catalog-based approach + Legacy ODE Removal
 **Release date:** 2026-12-05
 
 ### Added
