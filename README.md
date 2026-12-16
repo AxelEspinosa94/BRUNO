@@ -15,6 +15,8 @@
 
 ---
 
+<img src = "app/assets/steely-dan.png" width=400 height=500 style="display:block; margin:auto;">
+
 # 🧩 Overview
 
 **BRUNO** is a modular, extensible, and interactive engine for solving **Numerical Methods**, **Numerical Analysis**, and **Differential Equations** problems.  
@@ -203,7 +205,39 @@ Validate:
 - [X] Hermite & Barycentric interpolation  
 - [X] Advanced ODE solvers (RK45, Adams–Bashforth)  
 - [X] CI/CD pipeline  
-- [X] Symbolic support (SymPy)  
+- [X] Symbolic support (SymPy)
+- [ ] Catalog base refactoring + Improvement Phase
+  - [X] Integration
+  - [X] ODE
+  - [ ] Interpolation
+  - [ ] Linear Algebra
+  - [ ] Numerical Derivative
+  - [ ] Non Linear Equations
+- [ ] Method Addition
+  - [ ] Integration
+    - [X] Clenshaw-Curtis
+    - [X] Monte Carlo
+    - [ ] Adaptative Gauss
+    - [ ] Advanced Romberg
+  - [ ] Non Linear Equations
+    - [ ] Müller
+    - [ ] Ridder
+    - [ ] Brent-Dekker
+    - [ ] Newton
+    - [ ] Broyden
+  - [ ] Linear Algebra
+    - [ ] Power and Inverse
+    - [ ] QR Factorization
+    - [ ] Jacobi for Eigenvalues
+  - [ ] Interpolation
+    - [ ] Barycentric Lagrange
+    - [ ] Chebyshev Nodes
+    - [ ] Spline Variants
+    - [ ] Shape-Preserving Methods
+- [ ] New Module Additions
+  - [ ] Variational Methods
+    - [ ] Rayleigh-Ritz
+    - [ ] Galerkin FEM 1D
 - [ ] PDE solvers (Heat, Wave, Laplace)  
 - [ ] Docker support  
 - [ ] Django backend integration  
