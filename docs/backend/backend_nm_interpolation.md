@@ -3,9 +3,9 @@
 
 # 📘 **Backend Documentation — Interpolation Module**
 
-# NA‑Engine — Interpolation Module (Backend Documentation)
+# BRUNO — Interpolation Module (Backend Documentation)
 
-This document describes the backend implementation of the unified interpolation module in NA‑Engine.  
+This document describes the backend implementation of the unified interpolation module in BRUNO.  
 It covers the constructor, validator, executor, and an example calculation for each interpolation mode.
 
 Supported modes:

@@ -373,6 +373,6 @@ The Execution Layer is:
 - consistent across all numerical domains  
 - cleanly separated from validation and UI layers  
 
-This architecture ensures NA‑Engine remains maintainable, predictable, and ready for future numerical methods.
+This architecture ensures BRUNO remains maintainable, predictable, and ready for future numerical methods.
 
 ---

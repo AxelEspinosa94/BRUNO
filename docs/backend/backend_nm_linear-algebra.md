@@ -1,9 +1,9 @@
 
 ---
 
-# NA‑Engine — Linear Algebra Module (Backend Documentation)
+# BRUNO — Linear Algebra Module (Backend Documentation)
 
-This document describes the backend implementation of the Linear Algebra module in NA‑Engine.  
+This document describes the backend implementation of the Linear Algebra module in BRUNO.  
 It covers the constructor, validator, executor, and an example calculation for both matrix operations and linear system solvers.
 
 Supported calculation modes:

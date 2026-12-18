@@ -3,7 +3,7 @@
 
 # **Deferred CI Enhancements — Stage 6 & Stage 7 Roadmap**
 
-This document outlines the CI/CD features intentionally deferred for future development stages of **NA‑Engine**. These enhancements are not required for the current development cycle but will become relevant as the project grows, gains contributors, and moves toward broader release automation.
+This document outlines the CI/CD features intentionally deferred for future development stages of **BRUNO**. These enhancements are not required for the current development cycle but will become relevant as the project grows, gains contributors, and moves toward broader release automation.
 
 ---
 
@@ -14,13 +14,13 @@ During the initial CI design, several advanced features were identified as valua
 - **Stage 6 Enhancements** — Features that improve release automation, multi-version compatibility, debugging capabilities, and artifact management.
 - **Stage 7 Enhancements** — Features related to contributor workflow enforcement and repository hygiene.
 
-This document serves as a roadmap for implementing these deferred capabilities once NA‑Engine reaches the appropriate maturity level.
+This document serves as a roadmap for implementing these deferred capabilities once BRUNO reaches the appropriate maturity level.
 
 ---
 
 # **Stage 6 — Advanced CI/CD Enhancements**
 
-Stage 6 focuses on expanding NA‑Engine’s CI pipeline beyond basic testing and formatting. These features enhance reliability, compatibility, and automation but are not essential while the project remains Python‑3.12‑exclusive and primarily single‑contributor.
+Stage 6 focuses on expanding BRUNO’s CI pipeline beyond basic testing and formatting. These features enhance reliability, compatibility, and automation but are not essential while the project remains Python‑3.12‑exclusive and primarily single‑contributor.
 
 ---
 
@@ -30,7 +30,7 @@ Stage 6 focuses on expanding NA‑Engine’s CI pipeline beyond basic testing an
 Introduce multi-version testing across Python 3.10, 3.11, and 3.12 using a GitHub Actions matrix.
 
 ### **Purpose**
-- Ensure NA‑Engine is compatible with multiple Python versions.
+- Ensure BRUNO is compatible with multiple Python versions.
 - Detect version-specific issues in numerical libraries (NumPy, SciPy, Dash).
 - Prepare the project for broader distribution (PyPI, conda).
 
@@ -72,7 +72,7 @@ Automatically generate GitHub Releases when a tag is created, including:
 
 ### **Reason for Deferral**
 Manual releases are sufficient for now.  
-Automation will be introduced once NA‑Engine reaches a stable public distribution phase.
+Automation will be introduced once BRUNO reaches a stable public distribution phase.
 
 ---
 
@@ -98,7 +98,7 @@ This workflow becomes relevant once more contributors participate and releases b
 
 # **Stage 7 — Contributor Workflow & Repository Hygiene**
 
-Stage 7 focuses on enforcing contributor standards and repository cleanliness once NA‑Engine becomes a multi-developer project.
+Stage 7 focuses on enforcing contributor standards and repository cleanliness once BRUNO becomes a multi-developer project.
 
 ---
 
@@ -139,7 +139,7 @@ Pre‑commit enforcement becomes valuable once external contributors join.
 
 # **Conclusion**
 
-These deferred enhancements form the backbone of NA‑Engine’s future CI/CD evolution.  
+These deferred enhancements form the backbone of BRUNO’s future CI/CD evolution.  
 Stage 6 will introduce automation, compatibility, and debugging improvements, while Stage 7 will enforce contributor standards and repository hygiene.
 
 Once the project reaches the appropriate maturity level, each of these features can be integrated seamlessly into the existing CI pipeline.

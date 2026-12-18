@@ -1,9 +1,9 @@
 
 ---
 
-# NA‑Engine — Environments
+# BRUNO — Environments
 
-This document describes the environments used in NA‑Engine and how they map
+This document describes the environments used in BRUNO and how they map
 to branches, workflows, and release stages.  
 It is designed to support a DevOps‑oriented lifecycle with clear separation
 of responsibilities and stability levels.
@@ -12,7 +12,7 @@ of responsibilities and stability levels.
 
 ## 1. Overview
 
-NA‑Engine uses three logical environments:
+BRUNO uses three logical environments:
 
 - **Development (DEV)**
 - **Quality Assurance (QA)**
@@ -102,7 +102,7 @@ The QA environment is used to validate that the code is ready for production:
 - `main`
 
 ### Purpose
-The Production environment represents the stable, released state of NA‑Engine:
+The Production environment represents the stable, released state of BRUNO:
 
 - Public releases
 - Tagged versions
@@ -180,14 +180,14 @@ In case of critical issues in production:
 
 ## 7. Summary
 
-The environment model for NA‑Engine ensures:
+The environment model for BRUNO ensures:
 
 - Clear separation between development, testing, and production
 - Predictable promotion flow
 - Stable releases
 - Full compatibility with CI/CD and DevOps practices
 
-By strictly respecting the roles of `dev`, `qa`, and `main`, NA‑Engine maintains a professional and scalable development lifecycle.
+By strictly respecting the roles of `dev`, `qa`, and `main`, BRUNO maintains a professional and scalable development lifecycle.
 
 
 ---

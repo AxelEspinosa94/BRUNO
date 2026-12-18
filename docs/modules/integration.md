@@ -5,7 +5,7 @@
 
 ## 1. Overview
 
-The **Integration Module** of NA‑Engine provides numerical integration using six classical methods:
+The **Integration Module** of BRUNO provides numerical integration using six classical methods:
 
 - **Trapezoid (Simple)**
 - **Trapezoid (Composite)**
@@ -156,7 +156,7 @@ Displayed in red, containing:
 
 ## 8. Internal Architecture
 
-The module uses the full NA‑Engine pipeline:
+The module uses the full BRUNO pipeline:
 
 ```
 UI → Callbacks → NumericalMethod → Validator → Executor → Renderer → UIContract → Dash Components

@@ -4,7 +4,7 @@
 
 ## Overview
 
-This document describes the architectural flow of errors within NA‑Engine, from the moment an exception is raised in a numerical module to the moment it is displayed in the UI.
+This document describes the architectural flow of errors within BRUNO, from the moment an exception is raised in a numerical module to the moment it is displayed in the UI.
 
 The Error Layer acts as a bridge between:
 
@@ -79,7 +79,7 @@ New modules and new error types can be added without modifying existing code.
 
 ## Summary
 
-The Error Layer is a cross‑cutting architectural component that ensures NA‑Engine remains stable, predictable, and UI‑friendly. It decouples backend exceptions from frontend rendering and provides a unified error contract across the entire system.
+The Error Layer is a cross‑cutting architectural component that ensures BRUNO remains stable, predictable, and UI‑friendly. It decouples backend exceptions from frontend rendering and provides a unified error contract across the entire system.
 
 ---
 

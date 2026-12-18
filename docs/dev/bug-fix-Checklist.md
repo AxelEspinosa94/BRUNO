@@ -54,7 +54,7 @@ are not being recognized due to non‑`x` characters in the parser.
   - Trigonometric functions
   - Exponential functions
   - Logarithmic functions
-  - Any other functions used in NA‑Engine
+  - Any other functions used in BRUNO
 
 - [ ] Add unit tests for:
   - `sin(t)`
@@ -143,7 +143,7 @@ are not being recognized due to non‑`x` characters in the parser.
   ```
 
 - [ ] Verify the new tag was created and pushed  
-- [ ] Confirm the version appears correctly in the NA‑Engine header
+- [ ] Confirm the version appears correctly in the BRUNO header
 
 ---
 

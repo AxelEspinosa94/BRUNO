@@ -356,6 +356,6 @@ The Validator Layer is now:
 - catalog‑driven  
 - cleanly separated from construction and execution  
 - easy to extend with new modules and methods  
-- consistent with NA‑Engine’s architecture  
+- consistent with BRUNO’s architecture  
 
 ---

@@ -1,15 +1,15 @@
 
 ---
 
-# **NA‑Engine Continuous Integration (CI) Overview**
+# **BRUNO Continuous Integration (CI) Overview**
 
-This document describes the Continuous Integration (CI) workflow used in **NA‑Engine**, including branch rules, test tiers, formatting checks, linting, and automatic tagging. The CI pipeline is implemented using **GitHub Actions** and is defined in `tests.yml`.
+This document describes the Continuous Integration (CI) workflow used in **BRUNO**, including branch rules, test tiers, formatting checks, linting, and automatic tagging. The CI pipeline is implemented using **GitHub Actions** and is defined in `tests.yml`.
 
 ---
 
 ## **1. CI Goals**
 
-The CI system in NA‑Engine is designed to:
+The CI system in BRUNO is designed to:
 
 - Ensure code quality and formatting consistency.
 - Validate all contributions through automated testing.
@@ -22,7 +22,7 @@ The CI system in NA‑Engine is designed to:
 
 # **2. Branch Strategy**
 
-NA‑Engine uses a structured branch model inspired by PHOBOS:
+BRUNO uses a structured branch model inspired by PHOBOS:
 
 ### **Primary branches**
 - `dev` — development environment  
@@ -91,7 +91,7 @@ If formatting fails, CI stops immediately.
 
 ## **3.3 Test Tiers**
 
-NA‑Engine uses three test tiers depending on the branch.
+BRUNO uses three test tiers depending on the branch.
 
 ---
 
@@ -170,7 +170,7 @@ If current version is `vX.Y.Z`:
 - Automate release preparation  
 - Reduce manual tagging errors  
 
-This system mirrors the PHOBOS workflow and keeps NA‑Engine’s release history clean and predictable.
+This system mirrors the PHOBOS workflow and keeps BRUNO’s release history clean and predictable.
 
 ---
 
@@ -201,13 +201,13 @@ Some advanced CI features are intentionally deferred:
 - Pre‑commit hook enforcement  
 - Contributor workflow automation  
 
-These features will be added once NA‑Engine reaches broader distribution and multi‑contributor activity.
+These features will be added once BRUNO reaches broader distribution and multi‑contributor activity.
 
 ---
 
 # **7. Summary**
 
-The NA‑Engine CI pipeline provides:
+The BRUNO CI pipeline provides:
 
 - Deterministic formatting  
 - Strict linting  
