@@ -2,7 +2,7 @@
 ---
 
 # 🧩 **ROADMAP — STAGE 5**  
-### *Enhancement & Expansion — NA‑Engine*
+### *Enhancement & Expansion — BRUNO*
 
 ---
 
@@ -116,7 +116,7 @@
 
 # 🟦 **D. Gantt Chart**
 
-## Enhancement & Expansion — NA‑Engine
+## Enhancement & Expansion — BRUNO
 
 **Duración estimada:** 10–14 semanas
 **Dependencias:** Stage 4 completado
@@ -124,7 +124,7 @@
 
 ```gantt
     dateFormat  YYYY-MM-DD
-    title Stage 5 — Enhancement & Expansion (NA‑Engine)
+    title Stage 5 — Enhancement & Expansion (BRUNO)
     excludes weekends
 
     section UI/UX Global

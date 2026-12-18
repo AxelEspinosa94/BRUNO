@@ -1,8 +1,8 @@
 
 ---
 
-# 📋 **NA‑Engine — Module Development Checklist**  
-*Standardized checklist for implementing any numerical module in NA‑Engine.*
+# 📋 **BRUNO — Module Development Checklist**  
+*Standardized checklist for implementing any numerical module in BRUNO.*
 
 This checklist ensures consistency across all modules and accelerates development by following the same architectural, UI, backend, testing, and documentation patterns.
 

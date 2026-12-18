@@ -1,7 +1,7 @@
 
 ---
 
-# NA‑Engine Documentation Index
+# BRUNO Documentation Index
 
 This index provides an organized overview of all documentation files in the `docs/` directory, grouped by category according to the new folder structure and naming conventions.
 
@@ -25,7 +25,7 @@ Mathematical foundations of each numerical method.
 
 # 📁 Backend Numerical Modules (`docs/backend/`)
 
-Technical documentation of NA‑Engine’s numerical modules and internal implementations.
+Technical documentation of BRUNO’s numerical modules and internal implementations.
 
 - backend_nm_linear_systems.md  
 - backend_nm_non_linear.md  
@@ -38,7 +38,7 @@ Technical documentation of NA‑Engine’s numerical modules and internal implem
 
 # 📁 Error Layer (`docs/error/`)
 
-Documentation for the unified error system used across NA‑Engine.
+Documentation for the unified error system used across BRUNO.
 
 - error_layer_overview.md  
 - error_types_catalog.md  
@@ -60,9 +60,10 @@ Documentation for UI components, layouts, and rendering logic.
 
 # 📁 Architecture (`docs/arch/`)
 
-High‑level architectural documentation for NA‑Engine.
+High‑level architectural documentation for BRUNO.
 
 - arch_overview.md  
+- arch_catalog_modules.md  
 - arch_error_flow.md  
 - arch_data_flow.md *(future)*  
 - arch_ui_backend_bridge.md *(future)*  

@@ -1,7 +1,7 @@
 
 ---
 
-# **NA‑Engine — Numerical Integration Module (Backend Documentation)**
+# **BRUNO — Numerical Integration Module (Backend Documentation)**
 
 ## **Table of Contents**
 - [1. Overview](#1-overview)
@@ -17,8 +17,8 @@
 
 # **1. Overview**
 
-The Integration Module in NA‑Engine provides a unified backend for multiple numerical integration techniques.  
-It follows the same architectural philosophy as all NA‑Engine modules:
+The Integration Module in BRUNO provides a unified backend for multiple numerical integration techniques.  
+It follows the same architectural philosophy as all BRUNO modules:
 
 - **Constructor Layer** → parses and structures input  
 - **Validator Layer** → ensures mathematical validity  
@@ -510,7 +510,7 @@ Example:
 
 ## **8.2 Adding a New Module — `<new-module>`**
 
-Follow the NA‑Engine architecture:
+Follow the BRUNO architecture:
 
 ```
 strategies/

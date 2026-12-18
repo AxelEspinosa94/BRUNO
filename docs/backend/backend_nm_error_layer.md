@@ -7,7 +7,7 @@
 
 ## Introduction
 
-The Error Layer is a backend subsystem responsible for intercepting, classifying, and normalizing exceptions raised by NA‑Engine’s numerical modules. It ensures that all errors are returned in a consistent JSON format, enabling the UI to handle them safely and predictably.
+The Error Layer is a backend subsystem responsible for intercepting, classifying, and normalizing exceptions raised by BRUNO’s numerical modules. It ensures that all errors are returned in a consistent JSON format, enabling the UI to handle them safely and predictably.
 
 This document focuses on the *technical implementation* of the Error Layer within the backend.
 
@@ -96,7 +96,7 @@ To add support for a new exception:
 
 ## Summary
 
-The Error Layer is a foundational subsystem that ensures NA‑Engine behaves consistently and safely across all modules. It abstracts away Python exceptions and exposes a clean, predictable interface for the UI and higher‑level components.
+The Error Layer is a foundational subsystem that ensures BRUNO behaves consistently and safely across all modules. It abstracts away Python exceptions and exposes a clean, predictable interface for the UI and higher‑level components.
 
 
 ---

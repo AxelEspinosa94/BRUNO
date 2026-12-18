@@ -1,14 +1,14 @@
 
 ---
 
-# **NA‑Engine — Nonlinear Equations Module Stress Testing Guide**  
+# **BRUNO — Nonlinear Equations Module Stress Testing Guide**  
 ### *Continuous Integration / Continuous Deployment (CI/CD) via GitHub Actions*
 
 ---
 
 ## **Overview**
 
-This document describes the stress‑testing strategy used for the **Nonlinear Equations Module** of **NA‑Engine**, executed automatically through **GitHub Actions** as part of the CI/CD pipeline.
+This document describes the stress‑testing strategy used for the **Nonlinear Equations Module** of **BRUNO**, executed automatically through **GitHub Actions** as part of the CI/CD pipeline.
 
 Stress tests are designed to evaluate:
 
@@ -25,7 +25,7 @@ Instead, they focus on **performance, resilience, and reliability** under stress
 
 ## **CI/CD Strategy**
 
-NA‑Engine uses **GitHub Actions** to automatically run stress tests on every push or pull request.  
+BRUNO uses **GitHub Actions** to automatically run stress tests on every push or pull request.  
 Only tests marked with:
 
 ```python
@@ -70,7 +70,7 @@ The goals are:
    UIContract must always return a valid `html.Div`, even on error.
 
 6. **Payload consistency**  
-   Error payloads must follow NA‑Engine’s architecture.
+   Error payloads must follow BRUNO’s architecture.
 
 ---
 
@@ -215,7 +215,7 @@ This separation keeps CI fast and avoids unnecessary computational load.
 
 ## **Conclusion**
 
-The stress testing suite ensures that NA‑Engine’s nonlinear equations module is:
+The stress testing suite ensures that BRUNO’s nonlinear equations module is:
 
 - Stable under difficult numerical conditions  
 - Robust across all nonlinear solvers  
@@ -224,6 +224,6 @@ The stress testing suite ensures that NA‑Engine’s nonlinear equations module
 - UI‑consistent even during errors  
 - CI‑friendly and performant  
 
-By using method‑specific stress parameters, NA‑Engine avoids CI timeouts and ensures reliable continuous deployment.
+By using method‑specific stress parameters, BRUNO avoids CI timeouts and ensures reliable continuous deployment.
 
 ---

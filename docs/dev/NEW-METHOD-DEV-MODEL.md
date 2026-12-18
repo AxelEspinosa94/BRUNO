@@ -1,7 +1,7 @@
 
 ---
 
-# ✅ **NA‑Engine — Method Integration Checklist**  
+# ✅ **BRUNO — Method Integration Checklist**  
 ### *Standard Procedure for Adding New Numerical Methods*  
 *(Version 1.0 — evolving document)*
 
@@ -26,7 +26,7 @@
   - Weight computation
   - Final quadrature formula
   - Examples
-- Ensure Markdown is compatible with NA-Engine’s documentation renderer.
+- Ensure Markdown is compatible with BRUNO’s documentation renderer.
 
 ---
 
@@ -49,7 +49,7 @@
   - `__init__(input_data)`
   - `validate_input()` (optional if validator is separate)
   - `execute()`
-- Ensure the executor returns a result dictionary consistent with NA-Engine conventions.
+- Ensure the executor returns a result dictionary consistent with BRUNO conventions.
 
 ---
 
@@ -122,7 +122,7 @@
 ---
 
 ## Notes
-- This checklist evolves as NA-Engine grows.
+- This checklist evolves as BRUNO grows.
 - Major architectural changes should update this document.
 - All new methods must follow this procedure for consistency.
 

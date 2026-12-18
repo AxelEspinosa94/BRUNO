@@ -2,7 +2,7 @@
 ---
 
 # 🧩 **Stage 5 — (Enhancement & Expansion)**  
-### *Complemento del Roadmap General — NA‑Engine*
+### *Complemento del Roadmap General — BRUNO*
 
 El módulo de **Ecuaciones Diferenciales Ordinarias (ODE)** ha completado el Stage 4. Todos los módulos ya cuentan con:
 
@@ -34,7 +34,7 @@ Para Stage 5, se requiere una expansión y refinamiento profundo en tres áreas:
   - [ ] Integración  
   - [ ] Álgebra Lineal  
   - [ ] No Lineales  
-- [ ] Crear un **input style registry** para NA‑Engine:
+- [ ] Crear un **input style registry** para BRUNO:
   - [ ] Colores  
   - [ ] Bordes  
   - [ ] Padding  
@@ -165,7 +165,7 @@ El módulo ODE en Stage 5 se enfocará en:
 - **Expandir sistemas y BVP**  
 - **Integrar teoría y documentación**  
 
-Con esto, NA‑Engine quedará listo para:
+Con esto, BRUNO quedará listo para:
 
 - resolver ODE avanzadas  
 - manejar sistemas grandes  

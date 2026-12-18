@@ -1,9 +1,9 @@
 
 ---
 
-# NA‑Engine — Numerical Derivative Module (Backend Documentation)
+# BRUNO — Numerical Derivative Module (Backend Documentation)
 
-This document describes the backend implementation of the Numerical Derivative module in NA‑Engine.  
+This document describes the backend implementation of the Numerical Derivative module in BRUNO.  
 It covers the constructor, validator, executor, and an example calculation for the supported derivative modes.
 
 Supported calculation modes:

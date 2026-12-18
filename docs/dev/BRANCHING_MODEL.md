@@ -1,16 +1,16 @@
 
 ---
 
-# NA‑Engine — Branching Model
+# BRUNO — Branching Model
 
-This document defines the branching strategy used in NA‑Engine.  
+This document defines the branching strategy used in BRUNO.  
 It ensures clarity, stability, and consistency across the entire development lifecycle, following a DevOps‑oriented workflow.
 
 ---
 
 # 1. Overview
 
-NA‑Engine uses a **three‑environment branching model**:
+BRUNO uses a **three‑environment branching model**:
 
 ```
 dev → qa → main
@@ -64,7 +64,7 @@ The validation branch where code is tested before production.
 ---
 
 ## 2.3 `main` — Production Environment
-The stable branch representing the production state of NA‑Engine.
+The stable branch representing the production state of BRUNO.
 
 ### Purpose
 - Holds production‑ready code
@@ -208,7 +208,7 @@ This branching model ensures:
 - Clear workflow for features and bug fixes  
 - Full DevOps compatibility  
 
-NA‑Engine maintains a professional, scalable, and maintainable development pipeline.
+BRUNO maintains a professional, scalable, and maintainable development pipeline.
 
 ```
 

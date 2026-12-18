@@ -1,11 +1,11 @@
 
 ---
 
-# NA‑Engine — Quality Assurance Checklist (QA)
+# BRUNO — Quality Assurance Checklist (QA)
 
 This checklist defines all required validation steps before promoting code
 from the `qa` environment into `main` (production).  
-QA ensures that NA‑Engine is stable, correct, performant, visually consistent,
+QA ensures that BRUNO is stable, correct, performant, visually consistent,
 and ready for release.
 
 ---
@@ -149,11 +149,11 @@ Validate input safety:
 
 ---
 
-# NA‑Engine — Quality Assurance Checklist (QA)
+# BRUNO — Quality Assurance Checklist (QA)
 
 This checklist defines all required validation steps before promoting code
 from the `qa` environment into `main` (production).  
-QA ensures that NA‑Engine is stable, correct, performant, visually consistent,
+QA ensures that BRUNO is stable, correct, performant, visually consistent,
 and ready for release.
 
 ---

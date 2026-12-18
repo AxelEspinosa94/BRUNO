@@ -5,7 +5,7 @@
 
 ## 1. Overview
 
-The **Interpolation Module** of NA‑Engine provides numerical interpolation using four classical methods:
+The **Interpolation Module** of BRUNO provides numerical interpolation using four classical methods:
 
 - **Lagrange**
 - **Newton**
@@ -182,7 +182,7 @@ Displayed in red, containing:
 
 ## 9. Internal Architecture
 
-The module uses the full NA‑Engine pipeline:
+The module uses the full BRUNO pipeline:
 
 ```
 UI → Callbacks → NumericalMethod → Validator → Executor → Renderer → UIContract → Dash Components
