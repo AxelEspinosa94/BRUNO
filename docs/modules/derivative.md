@@ -5,7 +5,7 @@
 
 ## 1. Overview
 
-The **Numerical Derivative Module** of NA‑Engine provides numerical differentiation using classical finite‑difference formulas, Richardson extrapolation, and partial derivatives for functions of two variables.
+The **Numerical Derivative Module** of BRUNO provides numerical differentiation using classical finite‑difference formulas, Richardson extrapolation, and partial derivatives for functions of two variables.
 
 Supported methods include:
 
@@ -198,7 +198,7 @@ Displayed in red, containing:
 
 ## 8. Internal Architecture
 
-The module uses the full NA‑Engine pipeline:
+The module uses the full BRUNO pipeline:
 
 ```
 UI → Callbacks → NumericalMethod → Validator → Executor → Renderer → UIContract → Dash Components

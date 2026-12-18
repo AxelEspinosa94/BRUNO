@@ -1,9 +1,9 @@
 
 ---
 
-# NA‑Engine — Nonlinear Equation Solvers (Backend Documentation)
+# BRUNO — Nonlinear Equation Solvers (Backend Documentation)
 
-This document describes the backend implementation of the nonlinear equation solver module in NA‑Engine.  
+This document describes the backend implementation of the nonlinear equation solver module in BRUNO.  
 It covers the constructor, validator, executor, and an example calculation for one of the supported methods.
 
 Supported calculation modes:

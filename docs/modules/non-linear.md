@@ -5,7 +5,7 @@
 
 ## 1. Overview
 
-The **Nonlinear Equations Module** of NA‑Engine allows users to find roots of single‑variable nonlinear functions using classical iterative methods:
+The **Nonlinear Equations Module** of BRUNO allows users to find roots of single‑variable nonlinear functions using classical iterative methods:
 
 - **Bisection**  
 - **False Position (Regula Falsi)**  
@@ -93,7 +93,7 @@ The **executor** generates:
 - final iteration table (`pd.DataFrame`)  
 - symbolic expression of the method  
 
-This keeps the callback lightweight and consistent with NA‑Engine’s architecture.
+This keeps the callback lightweight and consistent with BRUNO’s architecture.
 
 ---
 
@@ -168,7 +168,7 @@ In case of error:
 
 ## 8. Internal Architecture
 
-The module uses the full NA‑Engine pipeline:
+The module uses the full BRUNO pipeline:
 
 ```
 UI → Callbacks → NumericalMethod → Constructor → Validator → Executor → Renderer → UIContract → Dash Components
@@ -284,7 +284,7 @@ No changes are required in:
 
 # 🏁 Conclusion
 
-This document completes the integration of the **Nonlinear Equations Module** into NA‑Engine, closing Stage 4 for this module and preparing the path for:
+This document completes the integration of the **Nonlinear Equations Module** into BRUNO, closing Stage 4 for this module and preparing the path for:
 
 - Nonlinear equation systems (Stage 5)  
 - Multivariable methods  

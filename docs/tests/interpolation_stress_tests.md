@@ -1,10 +1,10 @@
 ---
 
-# 📘 **NA‑Engine — Stress Testing Strategy**  
+# 📘 **BRUNO — Stress Testing Strategy**  
 
 ## 1. Purpose
 
-The goal of stress testing in NA‑Engine is to validate the stability, performance, and scalability of the entire numerical analysis pipeline:
+The goal of stress testing in BRUNO is to validate the stability, performance, and scalability of the entire numerical analysis pipeline:
 
 ```
 UI → Callbacks → NumericalMethod → Constructor → Validator → Executor → Renderer → UIContract → Dash Components

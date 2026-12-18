@@ -1,4 +1,4 @@
-# NA-Engine — Architecture Overview
+# BRUNO — Architecture Overview
 
 # **Table of Contents**
 
@@ -20,7 +20,7 @@
 
 ## 1. Purpose
 
-NA-Engine is a numerical analysis calculator built on a layered architecture that separates mathematical logic, input validation, execution, and UI rendering into independent, testable components. Each layer communicates through well-defined contracts, making it straightforward
+BRUNO is a numerical analysis calculator built on a layered architecture that separates mathematical logic, input validation, execution, and UI rendering into independent, testable components. Each layer communicates through well-defined contracts, making it straightforward
 to add new numerical methods without modifying existing infrastructure.
 
 ---
@@ -168,7 +168,7 @@ Returns `True` or raises `ValidationError`.
 
 ### 3.5 Executor — `strategies/executors/<module>_executors.py` (Updated)
 
-The Executor Layer is the **mathematical core** of NA‑Engine.  
+The Executor Layer is the **mathematical core** of BRUNO.  
 It receives a fully constructed and validated instance and performs the numerical computation associated with its `calculation_mode`.
 
 Executors implement `ExecutorProtocol`:
@@ -395,9 +395,11 @@ strategies/validators/<new-module>/
 
 #### **Catalog-based modules**
 
-Integration and ODE IVP replace the internal dispatcher with per-layer JSON catalogs
+Integration, ODE IVP and ODE BVP replace the internal dispatcher with per-layer JSON catalogs
 (constructor, validator and executor), each with its own `SUPPORTED_METHODS` list.
-See `arch_execution_layer.md` §6.1 and `arch_validation_layer.md` §5 for the pattern.
+See [`arch_catalog_modules.md`](arch_catalog_modules.md) for the full pattern and the
+legacy → catalog migration checklist, and `arch_execution_layer.md` §6.1 and
+`arch_validation_layer.md` §5 for layer details.
 
 ---
 
@@ -412,7 +414,7 @@ The Executor Layer is:
 - consistent across all numerical domains  
 - cleanly separated from validation and UI layers  
 
-It is the mathematical heart of NA‑Engine.
+It is the mathematical heart of BRUNO.
 
 ---
 
@@ -512,7 +514,7 @@ passes the outcome dict directly to `contract.resolve()`.
 ## 4. Project Structure (relevant paths)
 
 ```
-NA-Engine/
+BRUNO/
 ├── core/
 │   ├── base_method.py          # NumericalMethod orchestrator
 │   ├── registry.py             # MethodRegistry + catalog cache

@@ -2,6 +2,17 @@
 
 ---
 
+## Unreleased
+
+### Added
+- `docs/arch/arch_catalog_modules.md`: architecture and migration guide for catalog-based modules, listed in `docs/doc_index.md` and linked from `arch_overview.md`.
+
+### Changed
+- Documentation refers to the project as BRUNO instead of NA-Engine (including the theory docs shown in the Docs module).
+- `arch_overview.md` lists ODE BVP among the catalog-based modules.
+
+---
+
 ## BRUNO v0.5.0 — Stage 5 Minor 5: ODE BVP Module in Catalog-based approach + Legacy ODE Removal
 **Release date:** 2026-12-05
 

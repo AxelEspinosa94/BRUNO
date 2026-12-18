@@ -1,15 +1,15 @@
 
 ---
 
-# **NA‑Engine Makefile — Release & Formatting Workflow Documentation**
+# **BRUNO Makefile — Release & Formatting Workflow Documentation**
 
-This document describes the structure, purpose, and behavior of the Makefile used in **NA‑Engine**. It covers both the **automated release tagging system** and the **Python formatting pipeline** powered by **Black**, **isort**, and **flake8**, including how the project’s `pyproject.toml` governs formatting rules.
+This document describes the structure, purpose, and behavior of the Makefile used in **BRUNO**. It covers both the **automated release tagging system** and the **Python formatting pipeline** powered by **Black**, **isort**, and **flake8**, including how the project’s `pyproject.toml` governs formatting rules.
 
 ---
 
 ## **1. Overview**
 
-The NA‑Engine Makefile provides two major capabilities:
+The BRUNO Makefile provides two major capabilities:
 
 1. **Release Automation**  
    Automated semantic version tagging for PATCH and MINOR releases.
@@ -79,7 +79,7 @@ Outputs the actions that *would* be taken, without modifying the repository.
 
 ## **4. Code Formatting Pipeline**
 
-NA‑Engine enforces consistent formatting using three tools:
+BRUNO enforces consistent formatting using three tools:
 
 ### **Black — Code Formatter**
 Black applies a strict, deterministic formatting style.  
@@ -87,7 +87,7 @@ It is **idempotent**, meaning once code is formatted, repeated runs produce no c
 
 ### **isort — Import Sorter**
 isort organizes imports into logical sections and alphabetical order.  
-In NA‑Engine, isort is configured to use the **Black profile**, ensuring both tools agree on formatting rules.
+In BRUNO, isort is configured to use the **Black profile**, ensuring both tools agree on formatting rules.
 
 ### **flake8 — Linter**
 flake8 performs static analysis, detecting:
@@ -189,7 +189,7 @@ The `pyproject.toml` ensures both tools operate with the same rules, stabilizing
 
 ## **8. Summary**
 
-The NA‑Engine Makefile provides a robust workflow for:
+The BRUNO Makefile provides a robust workflow for:
 
 - cross‑platform Python execution  
 - automated semantic versioning  

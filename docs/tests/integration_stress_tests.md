@@ -1,14 +1,14 @@
 
 ---
 
-# **NA‑Engine — Integration Module Stress Testing Guide**
+# **BRUNO — Integration Module Stress Testing Guide**
 ### *Continuous Integration / Continuous Deployment (CI/CD) via GitHub Actions*
 
 ---
 
 ## **Overview**
 
-This document describes the stress‑testing strategy used for the **Numerical Integration Module** of **NA‑Engine**, executed automatically through **GitHub Actions** as part of the CI/CD pipeline.
+This document describes the stress‑testing strategy used for the **Numerical Integration Module** of **BRUNO**, executed automatically through **GitHub Actions** as part of the CI/CD pipeline.
 
 Stress tests are designed to evaluate:
 
@@ -25,7 +25,7 @@ Instead, they focus on **performance, resilience, and reliability** under stress
 
 ## **CI/CD Strategy**
 
-NA‑Engine uses **GitHub Actions** to automatically run stress tests on every push or pull request.  
+BRUNO uses **GitHub Actions** to automatically run stress tests on every push or pull request.  
 Only tests marked with:
 
 ```python
@@ -46,7 +46,7 @@ This approach ensures:
 
 ## **Stress Testing Philosophy**
 
-Stress tests in NA‑Engine aim to simulate **heavy real‑world usage**, not mathematical precision.  
+Stress tests in BRUNO aim to simulate **heavy real‑world usage**, not mathematical precision.  
 The goals are:
 
 1. **Large n values**  
@@ -231,7 +231,7 @@ This separation keeps CI fast and avoids unnecessary computational load.
 
 ## **Conclusion**
 
-The stress testing suite ensures that NA‑Engine’s integration module is:
+The stress testing suite ensures that BRUNO’s integration module is:
 
 - Stable under heavy workloads  
 - Robust across all numerical methods  
@@ -240,6 +240,6 @@ The stress testing suite ensures that NA‑Engine’s integration module is:
 - UI‑consistent even during errors  
 - CI‑friendly and performant  
 
-By using method‑specific stress parameters, NA‑Engine avoids CI timeouts and ensures reliable continuous deployment.
+By using method‑specific stress parameters, BRUNO avoids CI timeouts and ensures reliable continuous deployment.
 
 ---

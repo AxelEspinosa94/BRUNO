@@ -1,12 +1,12 @@
 
 ---
 
-# 📘 **CONTRIBUTING — NA‑Engine (Professional Edition)**
+# 📘 **CONTRIBUTING — BRUNO (Professional Edition)**
 
 
-# Contributing to NA‑Engine
+# Contributing to BRUNO
 
-Gracias por tu interés en contribuir a **NA‑Engine**, un motor modular para análisis numérico con arquitectura limpia, UI/UX consistente y un sistema de renderizado avanzado.  
+Gracias por tu interés en contribuir a **BRUNO**, un motor modular para análisis numérico con arquitectura limpia, UI/UX consistente y un sistema de renderizado avanzado.  
 Este documento describe el flujo de trabajo, estándares y prácticas recomendadas para colaborar en el proyecto.
 
 ---
@@ -36,7 +36,7 @@ python app.py
 
 ## 🌿 2. Flujo de trabajo con branches (Git Flow simplificado)
 
-NA‑Engine utiliza un flujo de trabajo basado en ramas para mantener orden, estabilidad y claridad en el historial del proyecto.
+BRUNO utiliza un flujo de trabajo basado en ramas para mantener orden, estabilidad y claridad en el historial del proyecto.
 
 ### Ramas principales
 - **main** → Código estable y versiones liberadas.
@@ -217,7 +217,7 @@ pytest tests/stress
 
 ## 🏁 10. Filosofía del proyecto
 
-NA‑Engine busca ser:
+BRUNO busca ser:
 
 - Modular  
 - Extensible  
