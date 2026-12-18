@@ -6,6 +6,8 @@
 
 ### Added
 - `docs/arch/arch_catalog_modules.md`: architecture and migration guide for catalog-based modules, listed in `docs/doc_index.md` and linked from `arch_overview.md`.
+- Golden regression baseline for the legacy modules (interpolation, linear algebra, numerical derivative, nonlinear equations): `scripts/regression/generate_golden.py` freezes their current results in `tests/regression/golden/`, and `tests/regression/test_regression_<module>.py` checks the code against them, so the Stage 5.5 refactors can prove they keep the same results. Policy in `tests/regression/README.md`.
+  - Legacy bugs documented in the baseline (not fixed yet): Hermite interpolation ignores the derivative column; LU ignores the row permutation when solving (wrong solution when pivoting swaps rows); bisection does not detect a root at an interval endpoint.
 
 ### Changed
 - Documentation refers to the project as BRUNO instead of NA-Engine (including the theory docs shown in the Docs module).

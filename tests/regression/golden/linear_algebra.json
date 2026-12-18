@@ -1,0 +1,2036 @@
+{
+  "module": "linear_algebra",
+  "phase": "legacy",
+  "generated_by": "scripts/regression/generate_golden.py",
+  "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58",
+  "cases": [
+    {
+      "id": "determinant-3x3",
+      "method": "determinant",
+      "input": {
+        "calculation_type": "matrix_operations",
+        "calculation_mode": "determinant",
+        "A": [
+          [
+            2.0,
+            -1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            2.0,
+            -1.0
+          ],
+          [
+            0.0,
+            -1.0,
+            2.0
+          ]
+        ]
+      },
+      "output": {
+        "determinant": 4.0
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "determinant-1x1",
+      "method": "determinant",
+      "input": {
+        "calculation_type": "matrix_operations",
+        "calculation_mode": "determinant",
+        "A": [
+          [
+            -3.5
+          ]
+        ]
+      },
+      "output": {
+        "determinant": -3.5
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "determinant-singular",
+      "method": "determinant",
+      "input": {
+        "calculation_type": "matrix_operations",
+        "calculation_mode": "determinant",
+        "A": [
+          [
+            1.0,
+            2.0,
+            3.0
+          ],
+          [
+            4.0,
+            5.0,
+            6.0
+          ],
+          [
+            7.0,
+            8.0,
+            9.0
+          ]
+        ]
+      },
+      "output": {
+        "determinant": 0.0
+      },
+      "rtol": 1e-09,
+      "atol": 1e-09,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "determinant-hilbert-5",
+      "method": "determinant",
+      "input": {
+        "calculation_type": "matrix_operations",
+        "calculation_mode": "determinant",
+        "A": [
+          [
+            1.0,
+            0.5,
+            0.3333333333333333,
+            0.25,
+            0.2
+          ],
+          [
+            0.5,
+            0.3333333333333333,
+            0.25,
+            0.2,
+            0.16666666666666666
+          ],
+          [
+            0.3333333333333333,
+            0.25,
+            0.2,
+            0.16666666666666666,
+            0.14285714285714285
+          ],
+          [
+            0.25,
+            0.2,
+            0.16666666666666666,
+            0.14285714285714285,
+            0.125
+          ],
+          [
+            0.2,
+            0.16666666666666666,
+            0.14285714285714285,
+            0.125,
+            0.1111111111111111
+          ]
+        ]
+      },
+      "output": {
+        "determinant": 3.749295132489812e-12
+      },
+      "rtol": 1e-06,
+      "atol": 1e-09,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "determinant-not-square",
+      "method": "determinant",
+      "input": {
+        "calculation_type": "matrix_operations",
+        "calculation_mode": "determinant",
+        "A": [
+          [
+            1.0,
+            2.0,
+            3.0
+          ],
+          [
+            4.0,
+            5.0,
+            6.0
+          ]
+        ]
+      },
+      "error": {
+        "stage": "validation",
+        "type": "ValidationError"
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "inverse-3x3",
+      "method": "inverse",
+      "input": {
+        "calculation_type": "matrix_operations",
+        "calculation_mode": "inverse",
+        "A": [
+          [
+            2.0,
+            -1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            2.0,
+            -1.0
+          ],
+          [
+            0.0,
+            -1.0,
+            2.0
+          ]
+        ]
+      },
+      "output": {
+        "inverse": [
+          [
+            0.75,
+            0.5,
+            0.24999999999999994
+          ],
+          [
+            0.5,
+            1.0,
+            0.4999999999999999
+          ],
+          [
+            0.24999999999999994,
+            0.4999999999999999,
+            0.7499999999999999
+          ]
+        ]
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "inverse-hilbert-4",
+      "method": "inverse",
+      "input": {
+        "calculation_type": "matrix_operations",
+        "calculation_mode": "inverse",
+        "A": [
+          [
+            1.0,
+            0.5,
+            0.3333333333333333,
+            0.25
+          ],
+          [
+            0.5,
+            0.3333333333333333,
+            0.25,
+            0.2
+          ],
+          [
+            0.3333333333333333,
+            0.25,
+            0.2,
+            0.16666666666666666
+          ],
+          [
+            0.25,
+            0.2,
+            0.16666666666666666,
+            0.14285714285714285
+          ]
+        ]
+      },
+      "output": {
+        "inverse": [
+          [
+            16.000000000000554,
+            -120.00000000000608,
+            240.00000000001478,
+            -140.00000000000978
+          ],
+          [
+            -120.00000000000614,
+            1200.0000000000693,
+            -2700.0000000001687,
+            1680.0000000001116
+          ],
+          [
+            240.00000000001504,
+            -2700.000000000171,
+            6480.000000000418,
+            -4200.0000000002765
+          ],
+          [
+            -140.00000000000995,
+            1680.0000000001135,
+            -4200.000000000278,
+            2800.000000000184
+          ]
+        ]
+      },
+      "rtol": 1e-06,
+      "atol": 1e-09,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "inverse-singular",
+      "method": "inverse",
+      "input": {
+        "calculation_type": "matrix_operations",
+        "calculation_mode": "inverse",
+        "A": [
+          [
+            1.0,
+            2.0
+          ],
+          [
+            2.0,
+            4.0
+          ]
+        ]
+      },
+      "error": {
+        "stage": "execution",
+        "type": "InternalError"
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "norm-rectangular",
+      "method": "norm",
+      "input": {
+        "calculation_type": "matrix_operations",
+        "calculation_mode": "norm",
+        "A": [
+          [
+            1.0,
+            2.0,
+            3.0
+          ],
+          [
+            4.0,
+            5.0,
+            6.0
+          ]
+        ]
+      },
+      "output": {
+        "norm": 9.539392014169456
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "norm-zero-matrix",
+      "method": "norm",
+      "input": {
+        "calculation_type": "matrix_operations",
+        "calculation_mode": "norm",
+        "A": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "output": {
+        "norm": 0.0
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "condition-number-identity",
+      "method": "condition_number",
+      "input": {
+        "calculation_type": "matrix_operations",
+        "calculation_mode": "condition_number",
+        "A": [
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "output": {
+        "condition_number": 1.0
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "condition-number-3x3",
+      "method": "condition_number",
+      "input": {
+        "calculation_type": "matrix_operations",
+        "calculation_mode": "condition_number",
+        "A": [
+          [
+            2.0,
+            -1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            2.0,
+            -1.0
+          ],
+          [
+            0.0,
+            -1.0,
+            2.0
+          ]
+        ]
+      },
+      "output": {
+        "condition_number": 5.8284271247461925
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "condition-number-hilbert-6",
+      "method": "condition_number",
+      "input": {
+        "calculation_type": "matrix_operations",
+        "calculation_mode": "condition_number",
+        "A": [
+          [
+            1.0,
+            0.5,
+            0.3333333333333333,
+            0.25,
+            0.2,
+            0.16666666666666666
+          ],
+          [
+            0.5,
+            0.3333333333333333,
+            0.25,
+            0.2,
+            0.16666666666666666,
+            0.14285714285714285
+          ],
+          [
+            0.3333333333333333,
+            0.25,
+            0.2,
+            0.16666666666666666,
+            0.14285714285714285,
+            0.125
+          ],
+          [
+            0.25,
+            0.2,
+            0.16666666666666666,
+            0.14285714285714285,
+            0.125,
+            0.1111111111111111
+          ],
+          [
+            0.2,
+            0.16666666666666666,
+            0.14285714285714285,
+            0.125,
+            0.1111111111111111,
+            0.1
+          ],
+          [
+            0.16666666666666666,
+            0.14285714285714285,
+            0.125,
+            0.1111111111111111,
+            0.1,
+            0.09090909090909091
+          ]
+        ]
+      },
+      "output": {
+        "condition_number": 14951058.642254734
+      },
+      "rtol": 1e-06,
+      "atol": 1e-09,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "transpose-rectangular",
+      "method": "transpose",
+      "input": {
+        "calculation_type": "matrix_operations",
+        "calculation_mode": "transpose",
+        "A": [
+          [
+            1.0,
+            2.0,
+            3.0
+          ],
+          [
+            4.0,
+            5.0,
+            6.0
+          ]
+        ]
+      },
+      "output": {
+        "transpose": [
+          [
+            1.0,
+            4.0
+          ],
+          [
+            2.0,
+            5.0
+          ],
+          [
+            3.0,
+            6.0
+          ]
+        ]
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "transpose-1x1",
+      "method": "transpose",
+      "input": {
+        "calculation_type": "matrix_operations",
+        "calculation_mode": "transpose",
+        "A": [
+          [
+            7.0
+          ]
+        ]
+      },
+      "output": {
+        "transpose": [
+          [
+            7.0
+          ]
+        ]
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "rank-full",
+      "method": "rank",
+      "input": {
+        "calculation_type": "matrix_operations",
+        "calculation_mode": "rank",
+        "A": [
+          [
+            2.0,
+            -1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            2.0,
+            -1.0
+          ],
+          [
+            0.0,
+            -1.0,
+            2.0
+          ]
+        ]
+      },
+      "output": {
+        "rank": 3
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "rank-deficient",
+      "method": "rank",
+      "input": {
+        "calculation_type": "matrix_operations",
+        "calculation_mode": "rank",
+        "A": [
+          [
+            1.0,
+            2.0,
+            3.0
+          ],
+          [
+            4.0,
+            5.0,
+            6.0
+          ],
+          [
+            7.0,
+            8.0,
+            9.0
+          ]
+        ]
+      },
+      "output": {
+        "rank": 2
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "rank-zero-matrix",
+      "method": "rank",
+      "input": {
+        "calculation_type": "matrix_operations",
+        "calculation_mode": "rank",
+        "A": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "output": {
+        "rank": 0
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "unknown-matrix-operation",
+      "method": "trace",
+      "input": {
+        "calculation_type": "matrix_operations",
+        "calculation_mode": "trace",
+        "A": [
+          [
+            2.0,
+            -1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            2.0,
+            -1.0
+          ],
+          [
+            0.0,
+            -1.0,
+            2.0
+          ]
+        ]
+      },
+      "error": {
+        "stage": "validation",
+        "type": "ValidationError"
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "gauss-3x3",
+      "method": "gauss",
+      "input": {
+        "calculation_type": "ec-system",
+        "calculation_mode": "gauss",
+        "A": [
+          [
+            2.0,
+            -1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            2.0,
+            -1.0
+          ],
+          [
+            0.0,
+            -1.0,
+            2.0
+          ]
+        ],
+        "b": [
+          1.0,
+          0.0,
+          1.0
+        ]
+      },
+      "output": {
+        "solution": [
+          1.0,
+          1.0,
+          0.9999999999999999
+        ]
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "gauss-needs-pivoting",
+      "method": "gauss",
+      "input": {
+        "calculation_type": "ec-system",
+        "calculation_mode": "gauss",
+        "A": [
+          [
+            0.0,
+            2.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            2.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "b": [
+          1.0,
+          2.0,
+          3.0
+        ]
+      },
+      "output": {
+        "solution": [
+          1.3333333333333333,
+          0.33333333333333337,
+          0.3333333333333333
+        ]
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "gauss-1x1",
+      "method": "gauss",
+      "input": {
+        "calculation_type": "ec-system",
+        "calculation_mode": "gauss",
+        "A": [
+          [
+            4.0
+          ]
+        ],
+        "b": [
+          2.0
+        ]
+      },
+      "output": {
+        "solution": [
+          0.5
+        ]
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "gauss-hilbert-5",
+      "method": "gauss",
+      "input": {
+        "calculation_type": "ec-system",
+        "calculation_mode": "gauss",
+        "A": [
+          [
+            1.0,
+            0.5,
+            0.3333333333333333,
+            0.25,
+            0.2
+          ],
+          [
+            0.5,
+            0.3333333333333333,
+            0.25,
+            0.2,
+            0.16666666666666666
+          ],
+          [
+            0.3333333333333333,
+            0.25,
+            0.2,
+            0.16666666666666666,
+            0.14285714285714285
+          ],
+          [
+            0.25,
+            0.2,
+            0.16666666666666666,
+            0.14285714285714285,
+            0.125
+          ],
+          [
+            0.2,
+            0.16666666666666666,
+            0.14285714285714285,
+            0.125,
+            0.1111111111111111
+          ]
+        ],
+        "b": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "output": {
+        "solution": [
+          5.000000000000284,
+          -120.00000000003425,
+          630.000000000222,
+          -1120.0000000004109,
+          630.0000000002276
+        ]
+      },
+      "rtol": 1e-06,
+      "atol": 1e-09,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "gauss-singular",
+      "method": "gauss",
+      "input": {
+        "calculation_type": "ec-system",
+        "calculation_mode": "gauss",
+        "A": [
+          [
+            1.0,
+            2.0
+          ],
+          [
+            2.0,
+            4.0
+          ]
+        ],
+        "b": [
+          1.0,
+          2.0
+        ]
+      },
+      "error": {
+        "stage": "execution",
+        "type": "ExecutionError"
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "gauss-dimension-mismatch",
+      "method": "gauss",
+      "input": {
+        "calculation_type": "ec-system",
+        "calculation_mode": "gauss",
+        "A": [
+          [
+            2.0,
+            -1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            2.0,
+            -1.0
+          ],
+          [
+            0.0,
+            -1.0,
+            2.0
+          ]
+        ],
+        "b": [
+          1.0,
+          2.0
+        ]
+      },
+      "error": {
+        "stage": "validation",
+        "type": "ValidationError"
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "gauss-jordan-3x3",
+      "method": "gauss_jordan",
+      "input": {
+        "calculation_type": "ec-system",
+        "calculation_mode": "gauss_jordan",
+        "A": [
+          [
+            2.0,
+            -1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            2.0,
+            -1.0
+          ],
+          [
+            0.0,
+            -1.0,
+            2.0
+          ]
+        ],
+        "b": [
+          1.0,
+          0.0,
+          1.0
+        ]
+      },
+      "output": {
+        "solution": [
+          0.9999999999999999,
+          0.9999999999999998,
+          0.9999999999999999
+        ]
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "gauss-jordan-needs-pivoting",
+      "method": "gauss_jordan",
+      "input": {
+        "calculation_type": "ec-system",
+        "calculation_mode": "gauss_jordan",
+        "A": [
+          [
+            0.0,
+            2.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            2.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "b": [
+          1.0,
+          2.0,
+          3.0
+        ]
+      },
+      "output": {
+        "solution": [
+          1.3333333333333333,
+          0.33333333333333337,
+          0.3333333333333333
+        ]
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "gauss-jordan-1x1",
+      "method": "gauss_jordan",
+      "input": {
+        "calculation_type": "ec-system",
+        "calculation_mode": "gauss_jordan",
+        "A": [
+          [
+            4.0
+          ]
+        ],
+        "b": [
+          2.0
+        ]
+      },
+      "output": {
+        "solution": [
+          0.5
+        ]
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "gauss-jordan-singular",
+      "method": "gauss_jordan",
+      "input": {
+        "calculation_type": "ec-system",
+        "calculation_mode": "gauss_jordan",
+        "A": [
+          [
+            1.0,
+            2.0
+          ],
+          [
+            2.0,
+            4.0
+          ]
+        ],
+        "b": [
+          1.0,
+          2.0
+        ]
+      },
+      "error": {
+        "stage": "execution",
+        "type": "ExecutionError"
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "lu-no-row-swaps",
+      "method": "lu",
+      "input": {
+        "calculation_type": "ec-system",
+        "calculation_mode": "lu",
+        "A": [
+          [
+            10.0,
+            -1.0,
+            2.0
+          ],
+          [
+            -1.0,
+            11.0,
+            -1.0
+          ],
+          [
+            2.0,
+            -1.0,
+            10.0
+          ]
+        ],
+        "b": [
+          11.0,
+          9.0,
+          11.0
+        ]
+      },
+      "output": {
+        "solution": [
+          1.0,
+          1.0,
+          1.0000000000000002
+        ],
+        "L": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            -0.1,
+            1.0,
+            0.0
+          ],
+          [
+            0.2,
+            -0.07339449541284404,
+            1.0
+          ]
+        ],
+        "U": [
+          [
+            10.0,
+            -1.0,
+            2.0
+          ],
+          [
+            0.0,
+            10.9,
+            -0.8
+          ],
+          [
+            0.0,
+            0.0,
+            9.541284403669724
+          ]
+        ],
+        "P": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "lu-needs-pivoting",
+      "method": "lu",
+      "input": {
+        "calculation_type": "ec-system",
+        "calculation_mode": "lu",
+        "A": [
+          [
+            0.0,
+            2.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            2.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "b": [
+          1.0,
+          2.0,
+          3.0
+        ]
+      },
+      "output": {
+        "solution": [
+          0.6666666666666666,
+          -0.33333333333333326,
+          2.6666666666666665
+        ],
+        "L": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.5,
+            0.25,
+            1.0
+          ]
+        ],
+        "U": [
+          [
+            2.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            2.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.75
+          ]
+        ],
+        "P": [
+          [
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ]
+        ]
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58",
+      "legacy_bug": "LU solves L y = b instead of L y = P b: when partial pivoting swaps rows the returned solution is wrong (L, U and P themselves are correct)",
+      "corrected_output": {
+        "solution": [
+          1.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ]
+      }
+    },
+    {
+      "id": "lu-1x1",
+      "method": "lu",
+      "input": {
+        "calculation_type": "ec-system",
+        "calculation_mode": "lu",
+        "A": [
+          [
+            4.0
+          ]
+        ],
+        "b": [
+          2.0
+        ]
+      },
+      "output": {
+        "solution": [
+          0.5
+        ],
+        "L": [
+          [
+            1.0
+          ]
+        ],
+        "U": [
+          [
+            4.0
+          ]
+        ],
+        "P": [
+          [
+            1.0
+          ]
+        ]
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "lu-singular",
+      "method": "lu",
+      "input": {
+        "calculation_type": "ec-system",
+        "calculation_mode": "lu",
+        "A": [
+          [
+            1.0,
+            2.0
+          ],
+          [
+            2.0,
+            4.0
+          ]
+        ],
+        "b": [
+          1.0,
+          2.0
+        ]
+      },
+      "error": {
+        "stage": "execution",
+        "type": "ExecutionError"
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "cholesky-spd-3x3",
+      "method": "cholesky",
+      "input": {
+        "calculation_type": "ec-system",
+        "calculation_mode": "cholesky",
+        "A": [
+          [
+            2.0,
+            -1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            2.0,
+            -1.0
+          ],
+          [
+            0.0,
+            -1.0,
+            2.0
+          ]
+        ],
+        "b": [
+          1.0,
+          0.0,
+          1.0
+        ]
+      },
+      "output": {
+        "solution": [
+          1.0000000000000002,
+          1.0000000000000004,
+          1.0000000000000002
+        ],
+        "L": [
+          [
+            1.4142135623730951,
+            0.0,
+            0.0
+          ],
+          [
+            -0.7071067811865475,
+            1.224744871391589,
+            0.0
+          ],
+          [
+            0.0,
+            -0.8164965809277261,
+            1.1547005383792515
+          ]
+        ]
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "cholesky-hilbert-5",
+      "method": "cholesky",
+      "input": {
+        "calculation_type": "ec-system",
+        "calculation_mode": "cholesky",
+        "A": [
+          [
+            1.0,
+            0.5,
+            0.3333333333333333,
+            0.25,
+            0.2
+          ],
+          [
+            0.5,
+            0.3333333333333333,
+            0.25,
+            0.2,
+            0.16666666666666666
+          ],
+          [
+            0.3333333333333333,
+            0.25,
+            0.2,
+            0.16666666666666666,
+            0.14285714285714285
+          ],
+          [
+            0.25,
+            0.2,
+            0.16666666666666666,
+            0.14285714285714285,
+            0.125
+          ],
+          [
+            0.2,
+            0.16666666666666666,
+            0.14285714285714285,
+            0.125,
+            0.1111111111111111
+          ]
+        ],
+        "b": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "output": {
+        "solution": [
+          4.999999999972701,
+          -119.99999999949526,
+          629.9999999978415,
+          -1119.9999999967608,
+          629.9999999984232
+        ],
+        "L": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.5,
+            0.28867513459481287,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.3333333333333333,
+            0.2886751345948129,
+            0.07453559924999285,
+            0.0,
+            0.0
+          ],
+          [
+            0.25,
+            0.2598076211353316,
+            0.11180339887498929,
+            0.01889822365046221,
+            0.0
+          ],
+          [
+            0.2,
+            0.23094010767585027,
+            0.12777531299998812,
+            0.03779644730092147,
+            0.004761904761911915
+          ]
+        ]
+      },
+      "rtol": 1e-06,
+      "atol": 1e-09,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "cholesky-symmetric-not-positive-definite",
+      "method": "cholesky",
+      "input": {
+        "calculation_type": "ec-system",
+        "calculation_mode": "cholesky",
+        "A": [
+          [
+            1.0,
+            2.0
+          ],
+          [
+            2.0,
+            1.0
+          ]
+        ],
+        "b": [
+          1.0,
+          1.0
+        ]
+      },
+      "error": {
+        "stage": "execution",
+        "type": "InternalError"
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "cholesky-not-symmetric",
+      "method": "cholesky",
+      "input": {
+        "calculation_type": "ec-system",
+        "calculation_mode": "cholesky",
+        "A": [
+          [
+            2.0,
+            1.0
+          ],
+          [
+            0.0,
+            2.0
+          ]
+        ],
+        "b": [
+          1.0,
+          1.0
+        ]
+      },
+      "error": {
+        "stage": "validation",
+        "type": "ValidationError"
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "qr-3x3",
+      "method": "qr",
+      "input": {
+        "calculation_type": "ec-system",
+        "calculation_mode": "qr",
+        "A": [
+          [
+            0.0,
+            2.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            2.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "b": [
+          1.0,
+          2.0,
+          3.0
+        ]
+      },
+      "output": {
+        "solution": [
+          1.3333333333333333,
+          0.33333333333333337,
+          0.3333333333333333
+        ],
+        "Q": [
+          [
+            0.0,
+            0.9759000729485331,
+            0.2182178902359923
+          ],
+          [
+            -0.4472135954999579,
+            0.19518001458970669,
+            -0.8728715609439694
+          ],
+          [
+            -0.8944271909999159,
+            -0.09759000729485334,
+            0.4364357804719847
+          ]
+        ],
+        "R": [
+          [
+            -2.23606797749979,
+            -1.3416407864998736,
+            -0.44721359549995787
+          ],
+          [
+            0.0,
+            2.04939015319192,
+            1.1710800875382399
+          ],
+          [
+            0.0,
+            0.0,
+            -0.6546536707079771
+          ]
+        ]
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "qr-hilbert-5",
+      "method": "qr",
+      "input": {
+        "calculation_type": "ec-system",
+        "calculation_mode": "qr",
+        "A": [
+          [
+            1.0,
+            0.5,
+            0.3333333333333333,
+            0.25,
+            0.2
+          ],
+          [
+            0.5,
+            0.3333333333333333,
+            0.25,
+            0.2,
+            0.16666666666666666
+          ],
+          [
+            0.3333333333333333,
+            0.25,
+            0.2,
+            0.16666666666666666,
+            0.14285714285714285
+          ],
+          [
+            0.25,
+            0.2,
+            0.16666666666666666,
+            0.14285714285714285,
+            0.125
+          ],
+          [
+            0.2,
+            0.16666666666666666,
+            0.14285714285714285,
+            0.125,
+            0.1111111111111111
+          ]
+        ],
+        "b": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "output": {
+        "solution": [
+          4.999999999979161,
+          -119.99999999964591,
+          629.9999999985757,
+          -1119.999999997956,
+          629.9999999990382
+        ],
+        "Q": [
+          [
+            -0.8265842980736915,
+            0.5333546257410323,
+            -0.1753053538591982,
+            0.03910207379295358,
+            0.005504735421180104
+          ],
+          [
+            -0.41329214903684575,
+            -0.3740535405333825,
+            0.7172623981413963,
+            -0.4033452066760163,
+            -0.11009470842361671
+          ],
+          [
+            -0.2755280993578972,
+            -0.4629459781568881,
+            0.05766473369622765,
+            0.6789646224929156,
+            0.4954261879063143
+          ],
+          [
+            -0.20664607451842287,
+            -0.44331911162825083,
+            -0.3526256060334566,
+            0.20615370673230252,
+            -0.7706629589654185
+          ],
+          [
+            -0.1653168596147383,
+            -0.4059137575749123,
+            -0.5719551080093916,
+            -0.5764471898449645,
+            0.38533147948272384
+          ]
+        ],
+        "R": [
+          [
+            -1.209797962930634,
+            -0.688820248394743,
+            -0.4920144631391021,
+            -0.3854113294589634,
+            -0.31775934077733675
+          ],
+          [
+            0.0,
+            -0.1300598104346356,
+            -0.1401919037759799,
+            -0.13270023605560916,
+            -0.12232288891702162
+          ],
+          [
+            0.0,
+            0.0,
+            -0.008065378590151094,
+            -0.01263254496453104,
+            -0.014908286959593654
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            -0.000338121668913456,
+            -0.000689314702675955
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            8.7376752717325e-06
+          ]
+        ]
+      },
+      "rtol": 1e-06,
+      "atol": 1e-09,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "qr-not-square",
+      "method": "qr",
+      "input": {
+        "calculation_type": "ec-system",
+        "calculation_mode": "qr",
+        "A": [
+          [
+            1.0,
+            2.0,
+            3.0
+          ],
+          [
+            4.0,
+            5.0,
+            6.0
+          ]
+        ],
+        "b": [
+          1.0,
+          2.0
+        ]
+      },
+      "error": {
+        "stage": "validation",
+        "type": "ValidationError"
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "jacobi-diag-dominant",
+      "method": "jacobi",
+      "input": {
+        "calculation_type": "ec-system",
+        "calculation_mode": "jacobi",
+        "A": [
+          [
+            10.0,
+            -1.0,
+            2.0
+          ],
+          [
+            -1.0,
+            11.0,
+            -1.0
+          ],
+          [
+            2.0,
+            -1.0,
+            10.0
+          ]
+        ],
+        "b": [
+          11.0,
+          9.0,
+          11.0
+        ]
+      },
+      "output": {
+        "solution": [
+          1.0000000000067555,
+          0.9999999999954148,
+          1.0000000000067555
+        ]
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "jacobi-1x1",
+      "method": "jacobi",
+      "input": {
+        "calculation_type": "ec-system",
+        "calculation_mode": "jacobi",
+        "A": [
+          [
+            4.0
+          ]
+        ],
+        "b": [
+          2.0
+        ]
+      },
+      "output": {
+        "solution": [
+          0.5
+        ]
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "jacobi-diverges",
+      "method": "jacobi",
+      "input": {
+        "calculation_type": "ec-system",
+        "calculation_mode": "jacobi",
+        "A": [
+          [
+            1.0,
+            2.0
+          ],
+          [
+            3.0,
+            1.0
+          ]
+        ],
+        "b": [
+          1.0,
+          1.0
+        ]
+      },
+      "error": {
+        "stage": "execution",
+        "type": "ExecutionError"
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "jacobi-zero-diagonal",
+      "method": "jacobi",
+      "input": {
+        "calculation_type": "ec-system",
+        "calculation_mode": "jacobi",
+        "A": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            1.0,
+            0.0
+          ]
+        ],
+        "b": [
+          1.0,
+          1.0
+        ]
+      },
+      "error": {
+        "stage": "execution",
+        "type": "ExecutionError"
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "gauss-seidel-diag-dominant",
+      "method": "gauss_seidel",
+      "input": {
+        "calculation_type": "ec-system",
+        "calculation_mode": "gauss_seidel",
+        "A": [
+          [
+            10.0,
+            -1.0,
+            2.0
+          ],
+          [
+            -1.0,
+            11.0,
+            -1.0
+          ],
+          [
+            2.0,
+            -1.0,
+            10.0
+          ]
+        ],
+        "b": [
+          11.0,
+          9.0,
+          11.0
+        ]
+      },
+      "output": {
+        "solution": [
+          1.0000000000000662,
+          0.9999999999991374,
+          0.9999999999999005
+        ]
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "gauss-seidel-spd-not-dominant",
+      "method": "gauss_seidel",
+      "input": {
+        "calculation_type": "ec-system",
+        "calculation_mode": "gauss_seidel",
+        "A": [
+          [
+            4.0,
+            3.0,
+            0.0
+          ],
+          [
+            3.0,
+            4.0,
+            -1.0
+          ],
+          [
+            0.0,
+            -1.0,
+            4.0
+          ]
+        ],
+        "b": [
+          24.0,
+          30.0,
+          -24.0
+        ]
+      },
+      "output": {
+        "solution": [
+          3.000000000119482,
+          3.999999999900431,
+          -5.000000000024892
+        ]
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "gauss-seidel-diverges",
+      "method": "gauss_seidel",
+      "input": {
+        "calculation_type": "ec-system",
+        "calculation_mode": "gauss_seidel",
+        "A": [
+          [
+            1.0,
+            2.0
+          ],
+          [
+            3.0,
+            1.0
+          ]
+        ],
+        "b": [
+          1.0,
+          1.0
+        ]
+      },
+      "error": {
+        "stage": "execution",
+        "type": "ExecutionError"
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "unknown-system-solver",
+      "method": "thomas",
+      "input": {
+        "calculation_type": "ec-system",
+        "calculation_mode": "thomas",
+        "A": [
+          [
+            2.0,
+            -1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            2.0,
+            -1.0
+          ],
+          [
+            0.0,
+            -1.0,
+            2.0
+          ]
+        ],
+        "b": [
+          1.0,
+          0.0,
+          1.0
+        ]
+      },
+      "error": {
+        "stage": "validation",
+        "type": "ValidationError"
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "missing-b",
+      "method": "gauss",
+      "input": {
+        "calculation_type": "ec-system",
+        "calculation_mode": "gauss",
+        "A": [
+          [
+            2.0,
+            -1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            2.0,
+            -1.0
+          ],
+          [
+            0.0,
+            -1.0,
+            2.0
+          ]
+        ]
+      },
+      "error": {
+        "stage": "construction",
+        "type": "ConstructionError"
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    }
+  ]
+}

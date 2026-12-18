@@ -1,0 +1,1189 @@
+{
+  "module": "interpolation",
+  "phase": "legacy",
+  "generated_by": "scripts/regression/generate_golden.py",
+  "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58",
+  "cases": [
+    {
+      "id": "lagrange-quadratic-table",
+      "method": "lagrange",
+      "input": {
+        "mode": "table",
+        "calculation_mode": "lagrange",
+        "data": {
+          "x": [
+            1,
+            2,
+            4
+          ],
+          "f(x)": [
+            1,
+            4,
+            16
+          ]
+        },
+        "xk": 3.0
+      },
+      "output": {
+        "value": 9.0,
+        "table": {
+          "x": [
+            1,
+            2,
+            4
+          ],
+          "f(x)": [
+            1,
+            4,
+            16
+          ]
+        }
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "lagrange-sin-function",
+      "method": "lagrange",
+      "input": {
+        "mode": "function",
+        "calculation_mode": "lagrange",
+        "data": "sin(x)",
+        "interval": [
+          0,
+          2
+        ],
+        "step": 0.5,
+        "xk": 1.3
+      },
+      "output": {
+        "value": 0.9633826503735999,
+        "table": {
+          "x": [
+            0.0,
+            0.5,
+            1.0,
+            1.5,
+            2.0
+          ],
+          "f(x)": [
+            0.0,
+            0.479425538604203,
+            0.8414709848078965,
+            0.9974949866040544,
+            0.9092974268256817
+          ]
+        }
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "lagrange-min-nodes-2",
+      "method": "lagrange",
+      "input": {
+        "mode": "table",
+        "calculation_mode": "lagrange",
+        "data": {
+          "x": [
+            0,
+            2
+          ],
+          "f(x)": [
+            1,
+            5
+          ]
+        },
+        "xk": 0.5
+      },
+      "output": {
+        "value": 2.0,
+        "table": {
+          "x": [
+            0,
+            2
+          ],
+          "f(x)": [
+            1,
+            5
+          ]
+        }
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "lagrange-single-node",
+      "method": "lagrange",
+      "input": {
+        "mode": "table",
+        "calculation_mode": "lagrange",
+        "data": {
+          "x": [
+            1.0
+          ],
+          "f(x)": [
+            3.0
+          ]
+        },
+        "xk": 5.0
+      },
+      "output": {
+        "value": 3.0,
+        "table": {
+          "x": [
+            1.0
+          ],
+          "f(x)": [
+            3.0
+          ]
+        }
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "lagrange-xk-at-left-end",
+      "method": "lagrange",
+      "input": {
+        "mode": "table",
+        "calculation_mode": "lagrange",
+        "data": {
+          "x": [
+            1,
+            2,
+            4
+          ],
+          "f(x)": [
+            1,
+            4,
+            16
+          ]
+        },
+        "xk": 1.0
+      },
+      "output": {
+        "value": 1.0,
+        "table": {
+          "x": [
+            1,
+            2,
+            4
+          ],
+          "f(x)": [
+            1,
+            4,
+            16
+          ]
+        }
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "lagrange-extrapolation",
+      "method": "lagrange",
+      "input": {
+        "mode": "table",
+        "calculation_mode": "lagrange",
+        "data": {
+          "x": [
+            1,
+            2,
+            4
+          ],
+          "f(x)": [
+            1,
+            4,
+            16
+          ]
+        },
+        "xk": 6.0
+      },
+      "output": {
+        "value": 36.0,
+        "table": {
+          "x": [
+            1,
+            2,
+            4
+          ],
+          "f(x)": [
+            1,
+            4,
+            16
+          ]
+        }
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "lagrange-runge-11-nodes",
+      "method": "lagrange",
+      "input": {
+        "mode": "function",
+        "calculation_mode": "lagrange",
+        "data": "1/(1 + 25*x**2)",
+        "interval": [
+          -1,
+          1
+        ],
+        "step": 0.2,
+        "xk": 0.9
+      },
+      "output": {
+        "value": 1.578720990349269,
+        "table": {
+          "x": [
+            -1.0,
+            -0.8,
+            -0.6000000000000001,
+            -0.40000000000000013,
+            -0.20000000000000018,
+            -2.220446049250313e-16,
+            0.19999999999999973,
+            0.3999999999999997,
+            0.5999999999999996,
+            0.7999999999999996,
+            0.9999999999999996
+          ],
+          "f(x)": [
+            0.038461538461538464,
+            0.05882352941176469,
+            0.09999999999999998,
+            0.1999999999999999,
+            0.49999999999999956,
+            1.0,
+            0.5000000000000007,
+            0.20000000000000026,
+            0.1000000000000001,
+            0.058823529411764754,
+            0.03846153846153849
+          ]
+        }
+      },
+      "rtol": 1e-07,
+      "atol": 1e-10,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "lagrange-duplicate-x",
+      "method": "lagrange",
+      "input": {
+        "mode": "table",
+        "calculation_mode": "lagrange",
+        "data": {
+          "x": [
+            0,
+            1,
+            1
+          ],
+          "f(x)": [
+            0,
+            1,
+            2
+          ]
+        },
+        "xk": 0.5
+      },
+      "error": {
+        "stage": "validation",
+        "type": "ValidationError"
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "lagrange-unsorted-x",
+      "method": "lagrange",
+      "input": {
+        "mode": "table",
+        "calculation_mode": "lagrange",
+        "data": {
+          "x": [
+            2,
+            0,
+            1
+          ],
+          "f(x)": [
+            4,
+            0,
+            1
+          ]
+        },
+        "xk": 0.5
+      },
+      "error": {
+        "stage": "validation",
+        "type": "ValidationError"
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "lagrange-missing-value",
+      "method": "lagrange",
+      "input": {
+        "mode": "table",
+        "calculation_mode": "lagrange",
+        "data": {
+          "x": [
+            0,
+            1,
+            2
+          ],
+          "f(x)": [
+            0,
+            null,
+            4
+          ]
+        },
+        "xk": 0.5
+      },
+      "error": {
+        "stage": "validation",
+        "type": "ValidationError"
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "lagrange-xk-not-numeric",
+      "method": "lagrange",
+      "input": {
+        "mode": "table",
+        "calculation_mode": "lagrange",
+        "data": {
+          "x": [
+            0,
+            1,
+            2
+          ],
+          "f(x)": [
+            0,
+            1,
+            4
+          ]
+        },
+        "xk": "1.5"
+      },
+      "error": {
+        "stage": "validation",
+        "type": "ValidationError"
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "newton-cubic-table",
+      "method": "newton",
+      "input": {
+        "mode": "table",
+        "calculation_mode": "newton",
+        "data": {
+          "x": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "f(x)": [
+            1,
+            0,
+            5,
+            22
+          ]
+        },
+        "xk": 1.5
+      },
+      "output": {
+        "value": 1.375,
+        "table": {
+          "x": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "f(x)": [
+            1,
+            0,
+            5,
+            22
+          ]
+        }
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "newton-exp-function",
+      "method": "newton",
+      "input": {
+        "mode": "function",
+        "calculation_mode": "newton",
+        "data": "exp(x)",
+        "interval": [
+          0,
+          1
+        ],
+        "step": 0.25,
+        "xk": 0.6
+      },
+      "output": {
+        "value": 1.8221010652071048,
+        "table": {
+          "x": [
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "f(x)": [
+            1.0,
+            1.2840254166877414,
+            1.6487212707001282,
+            2.117000016612675,
+            2.718281828459045
+          ]
+        }
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "newton-min-nodes-2",
+      "method": "newton",
+      "input": {
+        "mode": "table",
+        "calculation_mode": "newton",
+        "data": {
+          "x": [
+            0,
+            2
+          ],
+          "f(x)": [
+            1,
+            5
+          ]
+        },
+        "xk": 0.5
+      },
+      "output": {
+        "value": 2.0,
+        "table": {
+          "x": [
+            0,
+            2
+          ],
+          "f(x)": [
+            1,
+            5
+          ]
+        }
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "newton-xk-at-right-end",
+      "method": "newton",
+      "input": {
+        "mode": "table",
+        "calculation_mode": "newton",
+        "data": {
+          "x": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "f(x)": [
+            1,
+            0,
+            5,
+            22
+          ]
+        },
+        "xk": 3.0
+      },
+      "output": {
+        "value": 22.0,
+        "table": {
+          "x": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "f(x)": [
+            1,
+            0,
+            5,
+            22
+          ]
+        }
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "newton-runge-11-nodes",
+      "method": "newton",
+      "input": {
+        "mode": "function",
+        "calculation_mode": "newton",
+        "data": "1/(1 + 25*x**2)",
+        "interval": [
+          -1,
+          1
+        ],
+        "step": 0.2,
+        "xk": 0.9
+      },
+      "output": {
+        "value": 1.5787209903492823,
+        "table": {
+          "x": [
+            -1.0,
+            -0.8,
+            -0.6000000000000001,
+            -0.40000000000000013,
+            -0.20000000000000018,
+            -2.220446049250313e-16,
+            0.19999999999999973,
+            0.3999999999999997,
+            0.5999999999999996,
+            0.7999999999999996,
+            0.9999999999999996
+          ],
+          "f(x)": [
+            0.038461538461538464,
+            0.05882352941176469,
+            0.09999999999999998,
+            0.1999999999999999,
+            0.49999999999999956,
+            1.0,
+            0.5000000000000007,
+            0.20000000000000026,
+            0.1000000000000001,
+            0.058823529411764754,
+            0.03846153846153849
+          ]
+        }
+      },
+      "rtol": 1e-07,
+      "atol": 1e-10,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "newton-float-step-interval-end",
+      "method": "newton",
+      "input": {
+        "mode": "function",
+        "calculation_mode": "newton",
+        "data": "cos(x)",
+        "interval": [
+          0,
+          1
+        ],
+        "step": 0.1,
+        "xk": 0.95
+      },
+      "output": {
+        "value": 0.5816830894639244,
+        "table": {
+          "x": [
+            0.0,
+            0.1,
+            0.2,
+            0.30000000000000004,
+            0.4,
+            0.5,
+            0.6000000000000001,
+            0.7000000000000001,
+            0.8,
+            0.9,
+            1.0
+          ],
+          "f(x)": [
+            1.0,
+            0.9950041652780257,
+            0.9800665778412416,
+            0.955336489125606,
+            0.9210609940028851,
+            0.8775825618903728,
+            0.8253356149096782,
+            0.7648421872844884,
+            0.6967067093471654,
+            0.6216099682706644,
+            0.5403023058681398
+          ]
+        }
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "newton-reversed-interval",
+      "method": "newton",
+      "input": {
+        "mode": "function",
+        "calculation_mode": "newton",
+        "data": "x**2",
+        "interval": [
+          1,
+          0
+        ],
+        "step": 0.25,
+        "xk": 0.5
+      },
+      "error": {
+        "stage": "validation",
+        "type": "ValidationError"
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "spline-sin-table",
+      "method": "spline_cubic",
+      "input": {
+        "mode": "table",
+        "calculation_mode": "spline_cubic",
+        "data": {
+          "x": [
+            0,
+            0.5,
+            1,
+            1.5,
+            2
+          ],
+          "f(x)": [
+            0.0,
+            0.479425538604203,
+            0.841470984807897,
+            0.997494986604054,
+            0.909297426825682
+          ]
+        },
+        "xk": 1.3
+      },
+      "output": {
+        "value": 0.966458955059405,
+        "table": {
+          "x": [
+            0.0,
+            0.5,
+            1.0,
+            1.5,
+            2.0
+          ],
+          "f(x)": [
+            0.0,
+            0.479425538604203,
+            0.841470984807897,
+            0.997494986604054,
+            0.909297426825682
+          ]
+        }
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "spline-exp-function",
+      "method": "spline_cubic",
+      "input": {
+        "mode": "function",
+        "calculation_mode": "spline_cubic",
+        "data": "exp(x)",
+        "interval": [
+          0,
+          2
+        ],
+        "step": 0.5,
+        "xk": 1.25
+      },
+      "output": {
+        "value": 3.4684193779558266,
+        "table": {
+          "x": [
+            0.0,
+            0.5,
+            1.0,
+            1.5,
+            2.0
+          ],
+          "f(x)": [
+            1.0,
+            1.6487212707001282,
+            2.718281828459045,
+            4.4816890703380645,
+            7.38905609893065
+          ]
+        }
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "spline-quadratic-3-nodes",
+      "method": "spline_cubic",
+      "input": {
+        "mode": "table",
+        "calculation_mode": "spline_cubic",
+        "data": {
+          "x": [
+            0,
+            1,
+            2
+          ],
+          "f(x)": [
+            0,
+            1,
+            4
+          ]
+        },
+        "xk": 1.5
+      },
+      "output": {
+        "value": 2.3125,
+        "table": {
+          "x": [
+            0,
+            1,
+            2
+          ],
+          "f(x)": [
+            0,
+            1,
+            4
+          ]
+        }
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "spline-min-nodes-2",
+      "method": "spline_cubic",
+      "input": {
+        "mode": "table",
+        "calculation_mode": "spline_cubic",
+        "data": {
+          "x": [
+            0,
+            2
+          ],
+          "f(x)": [
+            1,
+            5
+          ]
+        },
+        "xk": 0.5
+      },
+      "output": {
+        "value": 2.0,
+        "table": {
+          "x": [
+            0,
+            2
+          ],
+          "f(x)": [
+            1,
+            5
+          ]
+        }
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "spline-xk-at-left-end",
+      "method": "spline_cubic",
+      "input": {
+        "mode": "table",
+        "calculation_mode": "spline_cubic",
+        "data": {
+          "x": [
+            0,
+            1,
+            2
+          ],
+          "f(x)": [
+            0,
+            1,
+            4
+          ]
+        },
+        "xk": 0.0
+      },
+      "output": {
+        "value": 0.0,
+        "table": {
+          "x": [
+            0,
+            1,
+            2
+          ],
+          "f(x)": [
+            0,
+            1,
+            4
+          ]
+        }
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "spline-xk-at-right-end",
+      "method": "spline_cubic",
+      "input": {
+        "mode": "table",
+        "calculation_mode": "spline_cubic",
+        "data": {
+          "x": [
+            0,
+            1,
+            2
+          ],
+          "f(x)": [
+            0,
+            1,
+            4
+          ]
+        },
+        "xk": 2.0
+      },
+      "output": {
+        "value": 4.0,
+        "table": {
+          "x": [
+            0,
+            1,
+            2
+          ],
+          "f(x)": [
+            0,
+            1,
+            4
+          ]
+        }
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "spline-xk-outside-range",
+      "method": "spline_cubic",
+      "input": {
+        "mode": "table",
+        "calculation_mode": "spline_cubic",
+        "data": {
+          "x": [
+            0,
+            1,
+            2
+          ],
+          "f(x)": [
+            0,
+            1,
+            4
+          ]
+        },
+        "xk": 3.0
+      },
+      "error": {
+        "stage": "execution",
+        "type": "InternalError"
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "spline-unsorted-x",
+      "method": "spline_cubic",
+      "input": {
+        "mode": "table",
+        "calculation_mode": "spline_cubic",
+        "data": {
+          "x": [
+            2,
+            0,
+            1
+          ],
+          "f(x)": [
+            4,
+            0,
+            1
+          ]
+        },
+        "xk": 0.5
+      },
+      "error": {
+        "stage": "validation",
+        "type": "ValidationError"
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "hermite-sin-function-3-nodes",
+      "method": "hermite",
+      "input": {
+        "mode": "function",
+        "calculation_mode": "hermite",
+        "function": "sin(x)",
+        "interval": [
+          0,
+          1
+        ],
+        "step": 0.5,
+        "xk": 0.25
+      },
+      "output": {
+        "value": 0.3419907782217928,
+        "table": {
+          "x": [
+            0.0,
+            0.5,
+            1.0
+          ],
+          "f(x)": [
+            0.0,
+            0.479425538604203,
+            0.8414709848078965
+          ],
+          "f'(x)": [
+            1.0,
+            0.8775825618903728,
+            0.5403023058681398
+          ]
+        }
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58",
+      "legacy_bug": "Hermite ignores the derivative column: the divided-difference table never stores f'(x_i), so the result is not the osculating polynomial",
+      "corrected_output": {
+        "value": 0.24740531280906686
+      }
+    },
+    {
+      "id": "hermite-quintic-table-3-nodes",
+      "method": "hermite",
+      "input": {
+        "mode": "table",
+        "calculation_mode": "hermite",
+        "data": {
+          "x": [
+            0,
+            1,
+            2
+          ],
+          "f(x)": [
+            0,
+            1,
+            32
+          ],
+          "f'(x)": [
+            0,
+            5,
+            80
+          ]
+        },
+        "xk": 1.5
+      },
+      "output": {
+        "value": 11.8125,
+        "table": {
+          "x": [
+            0,
+            1,
+            2
+          ],
+          "f(x)": [
+            0,
+            1,
+            32
+          ],
+          "f'(x)": [
+            0,
+            5,
+            80
+          ]
+        }
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58",
+      "legacy_bug": "Hermite ignores the derivative column: the divided-difference table never stores f'(x_i), so the result is not the osculating polynomial",
+      "corrected_output": {
+        "value": 7.59375
+      }
+    },
+    {
+      "id": "hermite-cubic-min-nodes-2",
+      "method": "hermite",
+      "input": {
+        "mode": "function",
+        "calculation_mode": "hermite",
+        "function": "x**3",
+        "interval": [
+          0,
+          1
+        ],
+        "step": 1,
+        "xk": 0.5
+      },
+      "output": {
+        "value": 0.5,
+        "table": {
+          "x": [
+            0,
+            1
+          ],
+          "f(x)": [
+            0.0,
+            1.0
+          ],
+          "f'(x)": [
+            0.0,
+            3.0
+          ]
+        }
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58",
+      "legacy_bug": "Hermite ignores the derivative column: the divided-difference table never stores f'(x_i), so the result is not the osculating polynomial",
+      "corrected_output": {
+        "value": 0.125
+      }
+    },
+    {
+      "id": "hermite-xk-at-right-end",
+      "method": "hermite",
+      "input": {
+        "mode": "function",
+        "calculation_mode": "hermite",
+        "function": "sin(x)",
+        "interval": [
+          0,
+          1
+        ],
+        "step": 0.5,
+        "xk": 1.0
+      },
+      "output": {
+        "value": 0.8414709848078967,
+        "table": {
+          "x": [
+            0.0,
+            0.5,
+            1.0
+          ],
+          "f(x)": [
+            0.0,
+            0.479425538604203,
+            0.8414709848078965
+          ],
+          "f'(x)": [
+            1.0,
+            0.8775825618903728,
+            0.5403023058681398
+          ]
+        }
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "hermite-missing-derivative-column",
+      "method": "hermite",
+      "input": {
+        "mode": "table",
+        "calculation_mode": "hermite",
+        "data": {
+          "x": [
+            0,
+            1,
+            2
+          ],
+          "f(x)": [
+            0,
+            1,
+            4
+          ]
+        },
+        "xk": 0.5
+      },
+      "error": {
+        "stage": "construction",
+        "type": "ConstructionError"
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    },
+    {
+      "id": "hermite-unsorted-x",
+      "method": "hermite",
+      "input": {
+        "mode": "table",
+        "calculation_mode": "hermite",
+        "data": {
+          "x": [
+            1,
+            0
+          ],
+          "f(x)": [
+            1,
+            0
+          ],
+          "f'(x)": [
+            3,
+            0
+          ]
+        },
+        "xk": 0.5
+      },
+      "error": {
+        "stage": "validation",
+        "type": "ValidationError"
+      },
+      "rtol": 1e-09,
+      "atol": 1e-12,
+      "commit": "6b84ee7e5f6a5c77aa2e214448d6e87eead52c58"
+    }
+  ]
+}
