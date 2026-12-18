@@ -1,11 +1,11 @@
 
 ---
 
-# NA‑Engine — Production Checklist (MAIN)
+# BRUNO — Production Checklist (MAIN)
 
 This checklist defines all required steps before promoting code from the
 `qa` environment into `main` (production).  
-Production represents the stable, public, versioned state of NA‑Engine.
+Production represents the stable, public, versioned state of BRUNO.
 
 ---
 

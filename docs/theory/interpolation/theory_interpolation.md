@@ -6,7 +6,7 @@
 # Numerical Interpolation — Theoretical Foundations
 
 Interpolation is the process of estimating the value of a function at a point where it is not explicitly known, using a set of known data points.  
-NA‑Engine supports four classical interpolation techniques:
+BRUNO supports four classical interpolation techniques:
 
 - Lagrange interpolation  
 - Newton divided differences  

@@ -1,9 +1,9 @@
 
 ---
 
-# NA‑Engine — Release Guide
+# BRUNO — Release Guide
 
-This document describes the complete release workflow for NA‑Engine, covering
+This document describes the complete release workflow for BRUNO, covering
 branch promotion, versioning, tagging, changelog updates, and deployment.
 It is designed to support a DevOps‑oriented pipeline using the
 `dev → qa → main` branching model.
@@ -12,7 +12,7 @@ It is designed to support a DevOps‑oriented pipeline using the
 
 # 1. Overview
 
-A release in NA‑Engine follows this sequence:
+A release in BRUNO follows this sequence:
 
 ```
 feature/bug/fix → dev → qa → main → tag → release
@@ -25,7 +25,7 @@ professional release management.
 
 # 2. Release Types
 
-NA‑Engine follows **Semantic Versioning (SemVer)**:
+BRUNO follows **Semantic Versioning (SemVer)**:
 
 ```
 MAJOR.MINOR.PATCH
@@ -228,7 +228,7 @@ If a critical issue is found in production:
 
 # 11. Summary
 
-The NA‑Engine release workflow ensures:
+The BRUNO release workflow ensures:
 
 - Stable production releases  
 - Predictable versioning  
@@ -237,7 +237,7 @@ The NA‑Engine release workflow ensures:
 - Compatibility with CI/CD automation  
 
 By following this guide, every release remains consistent, professional, and
-aligned with the long‑term architecture of NA‑Engine.
+aligned with the long‑term architecture of BRUNO.
 
 ---
 

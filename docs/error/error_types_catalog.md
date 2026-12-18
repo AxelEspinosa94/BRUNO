@@ -7,7 +7,7 @@
 
 ## Introduction
 
-This document describes all the error types that NA‑Engine can return through the Error Layer. Each error is associated with an internal exception and normalized by `ErrorNormalizer`.
+This document describes all the error types that BRUNO can return through the Error Layer. Each error is associated with an internal exception and normalized by `ErrorNormalizer`.
 
 ---
 

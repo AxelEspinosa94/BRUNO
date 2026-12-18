@@ -5,7 +5,7 @@
 
 ## 1. Overview
 
-The **Linear Algebra Module** of NA‑Engine provides matrix operations and linear system solvers through a unified UI and execution pipeline. It supports:
+The **Linear Algebra Module** of BRUNO provides matrix operations and linear system solvers through a unified UI and execution pipeline. It supports:
 
 ### **Matrix Operations**
 - Determinant  
@@ -232,7 +232,7 @@ Displayed in red, containing:
 
 ## 9. Internal Architecture
 
-The module uses the full NA‑Engine pipeline:
+The module uses the full BRUNO pipeline:
 
 ```
 UI → Callbacks → NumericalMethod → Validator → Executor → Renderer → UIContract → Dash Components

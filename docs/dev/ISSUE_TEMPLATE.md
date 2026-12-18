@@ -1,7 +1,7 @@
 
 ---
 
-# NA‑Engine — Issue Template
+# BRUNO — Issue Template
 
 Thank you for taking the time to report an issue or propose an improvement.  
 Please fill out the sections below to ensure clarity and traceability.
@@ -68,7 +68,7 @@ Provide details about the environment where the issue occurs:
 
 - OS: Windows / WSL / Linux / macOS  
 - Python version:  
-- NA‑Engine version:  
+- BRUNO version:  
 - Branch: `dev`, `qa`, or `main`  
 - Additional context (virtualenv, dependencies, etc.)
 

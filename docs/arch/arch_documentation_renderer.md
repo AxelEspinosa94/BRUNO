@@ -1,7 +1,7 @@
 
 ---
 
-# **NA‑Engine — Documentation Module Architecture**  
+# **BRUNO — Documentation Module Architecture**  
 ### *Module Overview & Integration Guide*
 
 ---
@@ -13,7 +13,7 @@ The Documentation Module provides a unified interface for rendering theoretical 
 This module is designed to be:
 
 - **Extensible** — new documentation files can be added without modifying the code  
-- **Consistent** — unified UI/UX across all NA‑Engine modules  
+- **Consistent** — unified UI/UX across all BRUNO modules  
 - **Dynamic** — content is loaded on demand based on user selection  
 - **Math‑aware** — supports LaTeX expressions inside Markdown  
 
@@ -47,7 +47,7 @@ docs/
             └── ...
 ```
 
-Each Markdown file corresponds to a method supported by NA‑Engine.
+Each Markdown file corresponds to a method supported by BRUNO.
 
 ---
 
@@ -56,7 +56,7 @@ Each Markdown file corresponds to a method supported by NA‑Engine.
 The documentation module is composed of three main UI elements:
 
 ### **3.1 Module Selector**
-A dropdown listing all supported NA‑Engine modules:
+A dropdown listing all supported BRUNO modules:
 
 - Derivatives  
 - Integration  
@@ -155,7 +155,7 @@ Provides:
 
 - clean spacing  
 - readable typography  
-- consistent layout with NA‑Engine  
+- consistent layout with BRUNO  
 
 ### **Dark Theme**
 Activated when `#app-container.dark` is present.  
@@ -228,7 +228,7 @@ The Documentation Module provides:
 - full MathJax support  
 - consistent styling across themes  
 - easy extensibility  
-- robust architecture aligned with NA‑Engine’s modular design  
+- robust architecture aligned with BRUNO’s modular design  
 
 This module completes Stage 4 by providing a polished, professional, and scalable documentation system.
 
