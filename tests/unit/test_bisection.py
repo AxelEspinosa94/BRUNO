@@ -166,8 +166,9 @@ def test_bisection_root_at_boundary():
 
     response = method.execute()
 
-    assert response["status"] == "error"
-    assert response["error_type"] == "ExecutionError"
+    # f(a) = 0: the endpoint itself is the root.
+    assert response["status"] == "success"
+    assert response["result"]["value"] == 3
 
 
 # ============================================================

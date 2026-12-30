@@ -259,7 +259,8 @@ class InterpolationExecutor:
 
             Q[2 * i][0] = y[i]
             Q[2 * i + 1][0] = y[i]
-            Q[2 * i + 1][1] = yp[i]
+            # Q[i][1] = f[z_i, z_{i+1}]; for z_2i = z_2i+1 = x_i that is f'(x_i)
+            Q[2 * i][1] = yp[i]
 
             if i < n - 1:
                 Q[2 * i + 1][1] = (y[i + 1] - y[i]) / (x[i + 1] - x[i])
