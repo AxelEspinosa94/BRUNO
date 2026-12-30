@@ -128,6 +128,13 @@ class NonLinearExecutor:
                 f"f(a)={fa}, f(b)={fb}"
             )
 
+        # A root at an endpoint makes fa * fc = 0 on every step, so the loop
+        # below would always move right and miss it.
+        if fa == 0:
+            return a, 0, [a], [fa]
+        if fb == 0:
+            return b, 0, [b], [fb]
+
         for i in range(1, max_iter + 1):
             c = (a + b) / 2
             fc = f(c)
