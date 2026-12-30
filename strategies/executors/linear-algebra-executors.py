@@ -112,7 +112,8 @@ class LinearAlgebraExecutor:
 
     def lu(self, instance):
         P, L, U = self._lu_decomposition(instance.A.copy())
-        y = np.linalg.solve(L, instance.b)
+        # PA = LU, so Ax = b becomes L(Ux) = Pb
+        y = np.linalg.solve(L, P @ instance.b)
         x = np.linalg.solve(U, y)
         return {"solution": x, "L": L, "U": U, "P": P}
 
